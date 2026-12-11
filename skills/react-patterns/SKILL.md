@@ -4,7 +4,7 @@ description: React 18/19 patterns including hooks discipline, server/client comp
 triggers:
 - react
 - jsx
-- hooks
+- react hooks
 metadata:
   origin: ECC
 ---

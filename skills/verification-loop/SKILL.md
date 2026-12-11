@@ -4,7 +4,7 @@ description: Run a six-phase verification of a Claude Code session's work — bu
 triggers:
 - verification loop
 - typecheck
-- lint
+- lint check
 license: MIT
 metadata:
   origin: ECC

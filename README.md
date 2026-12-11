@@ -8,7 +8,7 @@ here are loaded, so the catalog stays small.
 
 ## Contents
 
-32 curated, coding-focused skills taken from
+30 curated, coding-focused skills taken from
 [affaan-m/ECC](https://github.com/affaan-m/ECC) at commit
 `4adeee6732a12d1540f49a4d50a38ce8c97f9a53`.
 
@@ -16,11 +16,24 @@ here are loaded, so the catalog stays small.
 | --- | --- |
 | Android / Kotlin | kotlin-patterns, kotlin-coroutines-flows, kotlin-ktor-patterns, kotlin-testing, android-clean-architecture, compose-multiplatform-patterns |
 | Python & frontend | python-patterns, python-testing, fastapi-patterns, typescript-patterns, react-patterns, react-native-patterns |
-| API / data / infra | api-design, postgres-patterns, redis-patterns, database-migrations, error-handling, docker-patterns, kubernetes-patterns |
+| API / data / infra | api-design, postgres-patterns, redis-patterns, database-migrations, error-handling |
 | Quality & verification | coding-standards, tdd-workflow, e2e-testing, verification-loop, production-audit, codebase-onboarding |
 | Architecture | hexagonal-architecture, architecture-decision-records, contract-first |
 | Security | security-review, agent-security-hardening |
 | Agents / LLM | agent-architecture-audit, mcp-server-patterns |
+
+## Trigger policy
+
+Every skill declares `triggers:` (keyword list), matching the built-in OpenHands
+convention. Two rules keep the catalog from flooding a single message:
+
+- Do not reuse keywords already owned by a built-in skill (`docker`, `kubernetes`,
+  `security`, `github`, ...). Duplicated topics were dropped for this reason.
+- Prefer specific phrases over generic words (`jetpack compose`, not `compose`;
+  `db migration`, not `migration`).
+
+A keyword match injects the full `SKILL.md` once per conversation, so a generic
+keyword costs thousands of tokens the first time it appears.
 
 ## Layout
 

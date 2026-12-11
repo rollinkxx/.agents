@@ -5,7 +5,7 @@ triggers:
 - pytest
 - fixture
 - conftest
-- coverage
+- pytest coverage
 metadata:
   origin: ECC
 ---

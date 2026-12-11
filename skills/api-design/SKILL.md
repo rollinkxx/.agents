@@ -5,7 +5,7 @@ triggers:
 - rest api
 - openapi
 - api design
-- endpoint
+- rest endpoint
 metadata:
   origin: ECC
 ---
