@@ -31,7 +31,6 @@ here are loaded, so the catalog stays small.
 | database-migrations | `**/migrations/**`, `**/*.sql` |
 | architecture-decision-records | `docs/adr/**`, `**/adr/**` |
 | contract-first | `**/openapi*.yaml`, `**/openapi*.yml`, `**/openapi*.json` |
-| e2e-testing | `**/e2e/**` |
 
 ### Keyword-triggered
 
@@ -40,7 +39,7 @@ here are loaded, so the catalog stays small.
 | Android / Kotlin | kotlin-coroutines-flows, kotlin-ktor-patterns, kotlin-testing, android-clean-architecture, compose-multiplatform-patterns |
 | Python & frontend | python-testing, fastapi-patterns, react-patterns, react-native-patterns |
 | API / data / infra | api-design, postgres-patterns, redis-patterns, error-handling |
-| Quality & verification | coding-standards, tdd-workflow, verification-loop, production-audit, codebase-onboarding |
+| Quality & verification | coding-standards, tdd-workflow, e2e-testing, verification-loop, production-audit, codebase-onboarding |
 | Architecture | hexagonal-architecture |
 | Security | security-review, agent-security-hardening |
 | Agents / LLM | agent-architecture-audit, mcp-server-patterns |

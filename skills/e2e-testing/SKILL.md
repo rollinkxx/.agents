@@ -1,8 +1,10 @@
 ---
 name: e2e-testing
 description: Playwright E2E testing patterns, Page Object Model, configuration, CI/CD integration, artifact management, and flaky test strategies. Use when writing Playwright tests, structuring page objects, or fixing flaky E2E runs in CI.
-paths:
-- "**/e2e/**"
+triggers:
+- e2e
+- end-to-end
+- playwright
 metadata:
   origin: ECC
 ---
