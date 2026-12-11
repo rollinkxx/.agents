@@ -9,7 +9,6 @@ triggers:
 - kenapa crash
 - gagal jalan
 - tidak bisa jalan
-- benerin
 metadata:
   origin: superpowers (MIT)
 ---
