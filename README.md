@@ -8,14 +8,33 @@ here are loaded, so the catalog stays small.
 
 ## Contents
 
-30 curated, coding-focused skills taken from
+39 curated, coding-focused skills taken from
 [affaan-m/ECC](https://github.com/affaan-m/ECC) at commit
 `4adeee6732a12d1540f49a4d50a38ce8c97f9a53`.
 
+### Path-triggered (fire when a matching file is touched)
+
+| Skill | Globs |
+| --- | --- |
+| kotlin-patterns | `**/*.kt`, `**/*.kts` |
+| python-patterns | `**/*.py` |
+| typescript-patterns | `**/*.ts`, `**/*.tsx`, `**/*.js`, `**/*.jsx` |
+| java-coding-standards | `**/*.java` |
+| dotnet-patterns | `**/*.cs` |
+| cpp-coding-standards | `**/*.cpp`, `**/*.hpp`, `**/*.cc`, `**/*.h` |
+| golang-patterns | `**/*.go` |
+| rust-patterns | `**/*.rs` |
+| swiftui-patterns | `**/*.swift` |
+| dart-flutter-patterns | `**/*.dart` |
+| laravel-patterns | `**/*.php` |
+| rails-patterns | `**/*.rb` |
+
+### Keyword-triggered
+
 | Group | Skills |
 | --- | --- |
-| Android / Kotlin | kotlin-patterns, kotlin-coroutines-flows, kotlin-ktor-patterns, kotlin-testing, android-clean-architecture, compose-multiplatform-patterns |
-| Python & frontend | python-patterns, python-testing, fastapi-patterns, typescript-patterns, react-patterns, react-native-patterns |
+| Android / Kotlin | kotlin-coroutines-flows, kotlin-ktor-patterns, kotlin-testing, android-clean-architecture, compose-multiplatform-patterns |
+| Python & frontend | python-testing, fastapi-patterns, react-patterns, react-native-patterns |
 | API / data / infra | api-design, postgres-patterns, redis-patterns, database-migrations, error-handling |
 | Quality & verification | coding-standards, tdd-workflow, e2e-testing, verification-loop, production-audit, codebase-onboarding |
 | Architecture | hexagonal-architecture, architecture-decision-records, contract-first |
@@ -24,8 +43,9 @@ here are loaded, so the catalog stays small.
 
 ## Trigger policy
 
-Every skill declares `triggers:` (keyword list), matching the built-in OpenHands
-convention. Two rules keep the catalog from flooding a single message:
+Every skill declares either `paths:` (one skill per file extension, fires on file
+touch) or `triggers:` (keyword list, matching the built-in OpenHands convention).
+The two are mutually exclusive per file; `paths:` wins if both are present. Two rules keep the catalog from flooding a single message:
 
 - Do not reuse keywords already owned by a built-in skill (`docker`, `kubernetes`,
   `security`, `github`, ...). Duplicated topics were dropped for this reason.
@@ -34,6 +54,8 @@ convention. Two rules keep the catalog from flooding a single message:
   avoid the built-in word (`threat model`, `secrets audit`).
 - Prefer specific phrases over generic words (`jetpack compose`, not `compose`;
   `db migration`, not `migration`).
+- Keep one path-triggered skill per extension. Two skills matching the same glob
+  inject both bodies on the first touch.
 
 A keyword match injects the full `SKILL.md` once per conversation, so a generic
 keyword costs thousands of tokens the first time it appears.
