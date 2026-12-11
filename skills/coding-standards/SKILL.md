@@ -1,6 +1,10 @@
 ---
 name: coding-standards
 description: Baseline cross-project coding conventions for naming, readability, immutability, and code-quality review. Use detailed frontend or backend skills for framework-specific patterns. Use when reviewing code quality or naming with no framework-specific skill that applies.
+triggers:
+- coding standards
+- code style
+- naming conventions
 metadata:
   origin: ECC
 ---

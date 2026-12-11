@@ -1,6 +1,10 @@
 ---
 name: security-review
 description: Security review checklist and patterns for adding authentication, handling user input, managing secrets, creating API endpoints, or implementing payment and sensitive features.
+triggers:
+- security review
+- auth review
+- secrets review
 metadata:
   origin: ECC
 ---
