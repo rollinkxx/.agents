@@ -8,7 +8,7 @@ here are loaded, so the catalog stays small.
 
 ## Contents
 
-39 curated, coding-focused skills taken from
+40 curated, coding-focused skills taken from
 [affaan-m/ECC](https://github.com/affaan-m/ECC) at commit
 `4adeee6732a12d1540f49a4d50a38ce8c97f9a53`.
 
@@ -42,6 +42,7 @@ here are loaded, so the catalog stays small.
 | Quality & verification | coding-standards, tdd-workflow, e2e-testing, verification-loop, production-audit, codebase-onboarding |
 | Architecture | hexagonal-architecture |
 | Security | security-review, agent-security-hardening |
+| Debugging | systematic-debugging |
 | Agents / LLM | agent-architecture-audit, mcp-server-patterns |
 
 ## Trigger policy
