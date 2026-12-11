@@ -3,7 +3,8 @@ name: agent-security-hardening
 description: Security hardening guidance for AI agent frameworks that process untrusted content, invoke tools, write workspace files, manage runtime identifiers, or handle credentials. Use when building or reviewing an agent runtime, autonomous worker, tool gateway, memory service, or multi-tenant agent deployment. Do not use for general web application security or offensive testing.
 triggers:
 - prompt injection
-- agent security
+- agent hardening
+- tool poisoning
 metadata:
   origin: ECC
 ---

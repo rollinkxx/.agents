@@ -29,6 +29,9 @@ convention. Two rules keep the catalog from flooding a single message:
 
 - Do not reuse keywords already owned by a built-in skill (`docker`, `kubernetes`,
   `security`, `github`, ...). Duplicated topics were dropped for this reason.
+- Do not embed a built-in keyword inside a phrase either: matching is whole-word,
+  so `security review` also fires the built-in `security` skill. Use phrases that
+  avoid the built-in word (`threat model`, `secrets audit`).
 - Prefer specific phrases over generic words (`jetpack compose`, not `compose`;
   `db migration`, not `migration`).
 
