@@ -103,6 +103,64 @@ The two are mutually exclusive per file; `paths:` wins if both are present. Two 
 A keyword match injects the full `SKILL.md` once per conversation, so a generic
 keyword costs thousands of tokens the first time it appears.
 
+## How skills load here
+
+Three paths, each with a different UI label in Agent Canvas. Observed on
+OpenHands Cloud, 2026-12-22.
+
+| Path | UI label | Declared by | Deterministic |
+| --- | --- | --- | --- |
+| Keyword match | `Triggered Skill Knowledge` | `triggers:` phrase in the message | yes, content is injected |
+| Model invocation | `Invoked Skill Knowledge` | `name` + `description` in the catalog | no, the model decides |
+| Path rule | content appended to the tool result | `paths:` globs | yes, on first file touch; never model-invocable |
+
+Typing `/skill-name` in the composer is not itself a trigger. The agent sees the
+name, matches it against the catalog, and invokes the skill through the model. In
+a live conversation, `/interview-me` loaded the skill and was labelled
+`Invoked Skill Knowledge`, not `Triggered Skill Knowledge`. So a skill without
+any trigger is still reachable by name, but loading depends on the model judging
+the description relevant.
+
+Slash triggers (`triggers: [/name]`) do give deterministic injection; the built-in
+`code-review` skill uses `/codereview` and `/codereview-roasted` that way. That
+mechanism is deprecated in favour of plugin commands, and this repository does not
+use it. Everything here triggers on plain phrases instead.
+
+Consequences worth remembering:
+
+- A skill without triggers costs nothing until it is invoked, but may never be
+  invoked.
+- A skill with triggers may inject thousands of tokens on an ordinary sentence
+  that happens to contain the phrase.
+- A new conversation is required to pick up any edit made here. Skills load at
+  conversation start; there is no live reload.
+
+## Validating a change
+
+`quick_validate.py` from the public `skill-creator` skill rejects `triggers` as an
+unknown key, because it enforces the Anthropic AgentSkills allowlist
+(`allowed-tools`, `description`, `license`, `metadata`, `name`) and does not know
+the OpenHands extensions. Do not treat that error as a defect. Validate the
+frontmatter directly instead:
+
+```bash
+python3 -c "
+import re, yaml, sys
+t = open(sys.argv[1]).read()
+m = re.match(r'---\n(.*?)\n---\n', t, re.S)
+print(yaml.safe_load(m.group(1)))
+" skills/<skill-name>/SKILL.md
+```
+
+Before opening a PR that adds a skill:
+
+1. `name` matches the directory name.
+2. No other skill in this repository or in the built-in catalog uses the same name.
+3. No trigger duplicates an existing trigger, and no trigger phrase contains a
+   word that is another skill's single-word trigger.
+4. A new conversation loads the skill: type one trigger phrase and confirm
+   `Triggered Skill Knowledge`.
+
 ## Layout
 
 ```
