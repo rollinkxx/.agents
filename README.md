@@ -49,33 +49,44 @@ here are loaded, so the catalog stays small.
 | Debugging | systematic-debugging |
 | Agents / LLM | agent-architecture-audit, mcp-server-patterns |
 
-### Workflow skills (no triggers, model-invoked)
+### Workflow skills
 
 These fill gaps the sets above do not cover: requirements elicitation,
 written specs, a recorded quality bar, adversarial doubt, production
-observability, accessibility, and deprecation. None declares `triggers:` or
-`paths:`, so none fires on a keyword and none can collide with an existing
-trigger. Names were checked against the 40 skills above and against the
-built-in public catalog; no duplicates.
+observability, accessibility, and deprecation. They follow the same trigger
+convention as the rest of this repository: plain phrase triggers, no slash
+triggers, no `paths:`. Names were checked against the 40 skills above and
+against the built-in public catalog; no duplicates.
 
-| Skill | Purpose | Bundled files |
+| Skill | Purpose | Triggers |
 | --- | --- | --- |
-| interview-me | Extracts what the user actually wants, one question at a time, before any spec or code exists | SKILL.md |
-| spec-driven-development | Writes requirements as an approved spec before implementation | SKILL.md |
-| constraint-driven-development | Records the project's quality bar and thresholds in CONSTRAINTS.md and flags diffs that weaken it | scripts/quality-gate.mjs (Node), references/floor-guard.md |
-| doubt-driven-development | Fresh-context adversarial review of non-trivial decisions while changes are still cheap | references/shared/orchestration-patterns.md |
-| observability-and-instrumentation | Adds logging, metrics, and tracing alongside the feature | references/shared/observability-checklist.md |
-| accessibility-engineering | Audits and remediates WCAG 2.2 AA violations | scripts/audit-a11y.sh, references/shared/accessibility-checklist.md |
-| deprecation-and-migration | Removes old systems and migrates users without breaking them | SKILL.md |
+| interview-me | Extracts what the user actually wants, one question at a time, before any spec or code exists | `requirements interview`, `grill me` |
+| spec-driven-development | Writes requirements as an approved spec before implementation | `write the spec`, `spec first` |
+| constraint-driven-development | Records the project's quality bar and thresholds in CONSTRAINTS.md and flags diffs that weaken it | `quality bar`, `quality gate` |
+| doubt-driven-development | Fresh-context adversarial review of non-trivial decisions while changes are still cheap | `challenge this decision`, `red team this` |
+| observability-and-instrumentation | Adds logging, metrics, and tracing alongside the feature | `add telemetry`, `structured logging` |
+| accessibility-engineering | Audits and remediates WCAG 2.2 AA violations | `wcag audit`, `accessibility audit` |
+| deprecation-and-migration | Removes old systems and migrates users without breaking them | `deprecation plan`, `sunset this api` |
 
-Two of these ship scripts. `quality-gate.mjs` only parses a scanner report file
+No trigger reuses a word owned by another skill (`quality`, `gate`, `audit`,
+`telemetry`, `deprecation` and the rest are unused elsewhere in this repository
+and in the built-in catalog), so a match injects only the intended skill.
+
+Bundled files: `constraint-driven-development` ships `scripts/quality-gate.mjs`
+and `references/floor-guard.md`; `doubt-driven-development` ships
+`references/shared/orchestration-patterns.md`; `observability-and-instrumentation`
+ships `references/shared/observability-checklist.md`; `accessibility-engineering`
+ships `scripts/audit-a11y.sh` and `references/shared/accessibility-checklist.md`.
+The other three are a single SKILL.md.
+
+Two of these skills ship scripts. `quality-gate.mjs` only parses a scanner report file
 passed as an argument. `audit-a11y.sh` downloads pinned npm packages at run time
 (`@axe-core/cli@4.13.0`, `pa11y@9.1.1`) via `npx --yes`, so it needs network
 access and Node in the sandbox.
 
 ## Trigger policy
 
-Every ECC skill declares either `paths:` (one skill per file extension, fires on file
+Every skill declares either `paths:` (one skill per file extension, fires on file
 touch) or `triggers:` (keyword list, matching the built-in OpenHands convention).
 The two are mutually exclusive per file; `paths:` wins if both are present. Two rules keep the catalog from flooding a single message:
 
