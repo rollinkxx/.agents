@@ -86,9 +86,10 @@ access and Node in the sandbox.
 
 ## Trigger policy
 
-Every skill declares either `paths:` (one skill per file extension, fires on file
-touch) or `triggers:` (keyword list, matching the built-in OpenHands convention).
-The two are mutually exclusive per file; `paths:` wins if both are present. Two rules keep the catalog from flooding a single message:
+Every skill in this repository currently declares either `paths:` (one skill per
+file extension, fires on file touch) or `triggers:` (keyword list, matching the
+built-in OpenHands convention). The two are mutually exclusive per file; `paths:`
+wins if both are present. Two rules keep the catalog from flooding a single message:
 
 - Do not reuse keywords already owned by a built-in skill (`docker`, `kubernetes`,
   `security`, `github`, ...). Duplicated topics were dropped for this reason.
@@ -128,8 +129,8 @@ use it. Everything here triggers on plain phrases instead.
 
 Consequences worth remembering:
 
-- A skill without triggers costs nothing until it is invoked, but may never be
-  invoked.
+- A skill with neither `paths:` nor `triggers:` costs nothing until it is invoked,
+  but may never be invoked. This repository uses no such skill today.
 - A skill with triggers may inject thousands of tokens on an ordinary sentence
   that happens to contain the phrase.
 - A new conversation is required to pick up any edit made here. Skills load at
