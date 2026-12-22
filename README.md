@@ -12,6 +12,10 @@ here are loaded, so the catalog stays small.
 [affaan-m/ECC](https://github.com/affaan-m/ECC) at commit
 `4adeee6732a12d1540f49a4d50a38ce8c97f9a53`.
 
+7 workflow skills taken from
+[addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) at commit
+`6d9652ef3c1d10676d2bd61284e66c86cd3c6b41` (see Workflow skills below).
+
 ### Path-triggered (fire when a matching file is touched)
 
 | Skill | Globs |
@@ -45,9 +49,33 @@ here are loaded, so the catalog stays small.
 | Debugging | systematic-debugging |
 | Agents / LLM | agent-architecture-audit, mcp-server-patterns |
 
+### Workflow skills (no triggers, model-invoked)
+
+These fill gaps the sets above do not cover: requirements elicitation,
+written specs, a recorded quality bar, adversarial doubt, production
+observability, accessibility, and deprecation. None declares `triggers:` or
+`paths:`, so none fires on a keyword and none can collide with an existing
+trigger. Names were checked against the 40 skills above and against the
+built-in public catalog; no duplicates.
+
+| Skill | Purpose | Bundled files |
+| --- | --- | --- |
+| interview-me | Extracts what the user actually wants, one question at a time, before any spec or code exists | SKILL.md |
+| spec-driven-development | Writes requirements as an approved spec before implementation | SKILL.md |
+| constraint-driven-development | Records the project's quality bar and thresholds in CONSTRAINTS.md and flags diffs that weaken it | scripts/quality-gate.mjs (Node), references/floor-guard.md |
+| doubt-driven-development | Fresh-context adversarial review of non-trivial decisions while changes are still cheap | references/shared/orchestration-patterns.md |
+| observability-and-instrumentation | Adds logging, metrics, and tracing alongside the feature | references/shared/observability-checklist.md |
+| accessibility-engineering | Audits and remediates WCAG 2.2 AA violations | scripts/audit-a11y.sh, references/shared/accessibility-checklist.md |
+| deprecation-and-migration | Removes old systems and migrates users without breaking them | SKILL.md |
+
+Two of these ship scripts. `quality-gate.mjs` only parses a scanner report file
+passed as an argument. `audit-a11y.sh` downloads pinned npm packages at run time
+(`@axe-core/cli@4.13.0`, `pa11y@9.1.1`) via `npx --yes`, so it needs network
+access and Node in the sandbox.
+
 ## Trigger policy
 
-Every skill declares either `paths:` (one skill per file extension, fires on file
+Every ECC skill declares either `paths:` (one skill per file extension, fires on file
 touch) or `triggers:` (keyword list, matching the built-in OpenHands convention).
 The two are mutually exclusive per file; `paths:` wins if both are present. Two rules keep the catalog from flooding a single message:
 
@@ -85,6 +113,8 @@ that run scripts or read secrets.
 
 ## License
 
-The skill content is MIT licensed, Copyright (c) 2026 Affaan Mustafa.
-See [LICENSE](LICENSE). This repository only selects a subset; it does not
+The ECC skill content is MIT licensed, Copyright (c) 2026 Affaan Mustafa.
+The workflow skills are MIT licensed, Copyright (c) 2025 Addy Osmani
+([source](https://github.com/addyosmani/agent-skills)).
+See [LICENSE](LICENSE). This repository only selects skills; it does not
 modify the skill text.
