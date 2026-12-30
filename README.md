@@ -16,6 +16,10 @@ here are loaded, so the catalog stays small.
 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) at commit
 `6d9652ef3c1d10676d2bd61284e66c86cd3c6b41` (see Workflow skills below).
 
+3 Android and VPN skills written for this repository from the
+[rollinkxx/velum](https://github.com/rollinkxx/velum) stability audit on 2026-12-30
+(see Android and VPN skills below).
+
 ### Path-triggered (fire when a matching file is touched)
 
 | Skill | Globs |
@@ -41,6 +45,7 @@ here are loaded, so the catalog stays small.
 | Group | Skills |
 | --- | --- |
 | Android / Kotlin | kotlin-coroutines-flows, kotlin-ktor-patterns, kotlin-testing, android-clean-architecture, compose-multiplatform-patterns |
+| Android device & VPN | android-instrumentation-testing, android-vpn-compliance, wireguard-tunnel-forensics |
 | Python & frontend | python-testing, fastapi-patterns, react-patterns, react-native-patterns |
 | API / data / infra | api-design, postgres-patterns, redis-patterns, error-handling |
 | Quality & verification | coding-standards, tdd-workflow, e2e-testing, verification-loop, production-audit, codebase-onboarding |
@@ -71,6 +76,31 @@ against the built-in public catalog; no duplicates.
 No trigger reuses a word owned by another skill (`quality`, `gate`, `audit`,
 `telemetry`, `deprecation` and the rest are unused elsewhere in this repository
 and in the built-in catalog), so a match injects only the intended skill.
+
+### Android and VPN skills
+
+Written from a real stability audit rather than adapted from another set. Each
+one encodes a failure that cost CI cycles: a test that never triggered the
+behaviour it measured, a condition that was silently never applied, and a
+"connected" state that carried no data. Trigger words were checked against the
+47 skills above and the built-in catalog; none repeat a word already owned.
+
+| Skill | Purpose | Triggers |
+| --- | --- | --- |
+| android-instrumentation-testing | Probe device capability, respect the SELinux boundary between test process and `adb shell`, install network conditions from the host, and assert the trigger so a broken harness cannot masquerade as a product defect | `uji instrumentasi`, `uji di emulator`, `tes emulator`, `adb root`, `iptables emulator`, `logcat kosong`, `capability false`, `ui automation` |
+| android-vpn-compliance | `VpnService.prepare()`/`establish()` lifecycle, `BIND_VPN_SERVICE`, the `specialUse` foreground service type and its Play Console declaration, plus release statements to verify rather than assume | `aplikasi vpn`, `vpn service`, `foreground service vpn`, `specialuse`, `always-on vpn`, `per-app vpn`, `ditolak play store`, `vpn play store` |
+| wireguard-tunnel-forensics | Separate a healthy tunnel from a live-but-dead one and from one still recovering, using handshake age, rx/tx deltas, endpoint identity and underlay state | `wireguard`, `tunnel tanpa data`, `vpn tersambung tapi internet mati`, `handshake basi`, `keepalive`, `peer diam`, `jalur data mati` |
+
+Bundled files: `android-instrumentation-testing` ships
+`scripts/probe-emulator.sh` (probe that exits non-zero on failure) and three
+references; `android-vpn-compliance` ships `references/rujukan-resmi.md` with the
+official quotes and an explicit "not verified" section; `wireguard-tunnel-forensics`
+ships `references/membaca-state.md`.
+
+`android-vpn-compliance` deliberately records what was *not* verified: the Play
+policies for VPN usage declarations and Data safety were not read from their
+official pages, so the skill tells the reader to check Play Console instead of
+asserting requirements from memory.
 
 Bundled files: `constraint-driven-development` ships `scripts/quality-gate.mjs`
 and `references/floor-guard.md`; `doubt-driven-development` ships
