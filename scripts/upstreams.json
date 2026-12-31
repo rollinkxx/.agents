@@ -119,6 +119,15 @@
         "pptx",
         "xlsx"
       ]
+    },
+    {
+      "name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "recorded_commit": "558baad362af1352fb24c7998d758ba15ed8d581",
+      "skill_root": "skills/engineering",
+      "skills": [
+        "diagnosing-bugs"
+      ]
     }
   ],
   "written_here": [
