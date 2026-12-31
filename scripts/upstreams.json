@@ -106,6 +106,19 @@
           ]
         ]
       }
+    },
+    {
+      "name": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "recorded_commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "skill_root": "skills",
+      "skills": [
+        "docx",
+        "mcp-builder",
+        "pdf",
+        "pptx",
+        "xlsx"
+      ]
     }
   ],
   "written_here": [
