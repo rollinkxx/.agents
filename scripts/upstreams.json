@@ -54,11 +54,14 @@
       "skill_root": "skills",
       "skills": [
         "accessibility-engineering",
+        "code-review-and-quality",
         "constraint-driven-development",
+        "debugging-and-error-recovery",
         "deprecation-and-migration",
         "doubt-driven-development",
         "interview-me",
         "observability-and-instrumentation",
+        "performance-optimization",
         "spec-driven-development"
       ]
     },
