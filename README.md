@@ -20,6 +20,9 @@ here are loaded, so the catalog stays small.
 [rollinkxx/velum](https://github.com/rollinkxx/velum) stability audit on 2026-12-30
 (see Android and VPN skills below).
 
+5 Android delivery skills written for this repository on 2026-12-31 after a
+catalog gap review (see Android delivery skills below).
+
 ### Path-triggered (fire when a matching file is touched)
 
 | Skill | Globs |
@@ -101,6 +104,36 @@ ships `references/membaca-state.md`.
 policies for VPN usage declarations and Data safety were not read from their
 official pages, so the skill tells the reader to check Play Console instead of
 asserting requirements from memory.
+
+### Android delivery skills
+
+Written for this repository on 2026-12-31, after reviewing the public Android
+skill collections and finding that none of them covered the delivery path: how an
+app gets built, signed, verified, tested on a device, and submitted. The five
+skills below split that path so a task loads only the part it needs.
+
+| Skill | Purpose | Triggers |
+| --- | --- | --- |
+| android-emulator | Boot an AVD headlessly, wait for `sys.boot_completed`, install and exercise the APK, read logcat by PID, emulate network/GSM conditions, and tear the emulator down so the next run does not hit a stale AVD lock | `emulator headless`, `avd manager`, `boot completed`, `adb install`, `emulator tidak boot`, `sys.boot_completed`, `emulator ci`, `avd lifecycle` |
+| android-release-pipeline | Version identity, keystore from CI secrets, R8 shrinking and mapping file, AAB versus APK, `apksigner` and `aapt2` verification, GitHub Release and Play upload, plus the release checklist that separates "build succeeded" from "artifact is publishable" | `signed apk`, `release build`, `keystore ci`, `apksigner`, `versioncode`, `minify r8`, `rilis apk`, `tanda tangan apk` |
+| android-ci-github | Three-job workflow shape (fast gate, API level matrix, tag-only release), Gradle caching that does not fight `setup-gradle`, KVM enablement, emulator action configuration, and a symptom table for red pipelines | `ci android`, `matrix api level`, `emulator runner`, `gradle cache ci`, `pipeline android merah`, `workflow android` |
+| android-play-compliance | Target API level, foreground service types and the `specialUse` justification, Data safety declarations, sensitive permissions, `VpnService` disclosure, AAB artifact requirements, and what to do with a rejection | `play console`, `data safety form`, `foreground service type`, `targetsdk play`, `kebijakan play`, `penolakan play console` |
+| compose-navigation | Type-safe routes, `NavHost`, nested graphs, bottom navigation state, deep links, back handling, destination-scoped state, and asserting on route objects in navigation tests | `navhost`, `navcontroller`, `navigation compose`, `deep link compose`, `back stack`, `navigasi jetpack compose` |
+
+No bundled files: all five are a single `SKILL.md`.
+
+`android-play-compliance` follows the same honesty rule as
+`android-vpn-compliance`: its "Not verified" section names the claims that must
+be re-read from Play Console (the exact target API level this year, the current
+`specialUse` justification flow, and SDK-to-Data-safety mappings). Only the
+manifest behaviour and the `aapt2`/`apksigner` checks are stated as verified.
+
+Overlap is intentional and narrow: `android-emulator` covers device lifecycle
+while `android-instrumentation-testing` covers what a test must prove;
+`android-release-pipeline` covers signing and publishing while
+`android-ci-github` covers where it runs; `android-play-compliance` covers the
+submission surface while `android-vpn-compliance` covers the `VpnService`
+lifecycle itself.
 
 Bundled files: `constraint-driven-development` ships `scripts/quality-gate.mjs`
 and `references/floor-guard.md`; `doubt-driven-development` ships
@@ -216,5 +249,7 @@ that run scripts or read secrets.
 The ECC skill content is MIT licensed, Copyright (c) 2026 Affaan Mustafa.
 The workflow skills are MIT licensed, Copyright (c) 2025 Addy Osmani
 ([source](https://github.com/addyosmani/agent-skills)).
-See [LICENSE](LICENSE). This repository only selects skills; it does not
-modify the skill text.
+The Android and VPN skills and the Android delivery skills were written for this
+repository and are MIT licensed, Copyright (c) 2026 rollinkxx.
+See [LICENSE](LICENSE). For the imported sets this repository only selects
+skills; it does not modify the skill text.
