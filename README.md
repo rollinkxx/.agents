@@ -23,11 +23,12 @@ here are loaded, so the catalog stays small.
 5 Android delivery skills written for this repository on 2026-12-31 after a
 catalog gap review (see Android delivery skills below).
 
-8 Android build and data skills taken from
+11 Android build and data skills taken from
 [rcosteira79/android-skills](https://github.com/rcosteira79/android-skills) at
 commit `fa39ae26f224fac45b32280f66ac839ae57b4c64` (see Android build and data
-skills below). Skill bodies are copied unchanged; only `triggers:` was added to
-their frontmatter.
+skills below). Skill bodies are copied unchanged apart from two mechanical edits:
+a `triggers:` block was added to the frontmatter, and `android-skills:<name>`
+cross-references were retargeted to skills that exist in this repository.
 
 ### Path-triggered (fire when a matching file is touched)
 
@@ -145,22 +146,28 @@ lifecycle itself.
 ### Android build and data skills (imported)
 
 Taken from [rcosteira79/android-skills](https://github.com/rcosteira79/android-skills)
-at commit `fa39ae26f224fac45b32280f66ac839ae57b4c64`, MIT licensed. The eight
+at commit `fa39ae26f224fac45b32280f66ac839ae57b4c64`, MIT licensed. The eleven
 below were selected because the catalog had no coverage of the build system, the
-data layer, networking, dependency injection or Compose-level testing; the other
-thirteen in that set were skipped as duplicates of `kotlin-*`,
-`compose-multiplatform-patterns` and the delivery skills above.
+data layer, networking, dependency injection, Compose-level testing, Android
+debugging, pagination or image loading. The other ten in that set were skipped:
+`compose` (its description fires on nearly every Compose sentence and overlaps
+`compose-multiplatform-patterns`), `android-dev` (a router skill with an even
+broader trigger surface), `kmp-boundaries`, `kmp-ktor`, `kotlin-coroutines`,
+`kotlin-flows` (covered by `kotlin-coroutines-flows`), `android-ux`,
+`android-source-search`, `rxjava-migration` and `pdf-annotations`.
 
-Bodies are copied byte-for-byte. Only `triggers:` was added, because the upstream
-set declares `description` alone and this repository requires every skill to
-declare `paths:` or `triggers:`. If you re-sync from upstream, re-add the trigger
-blocks afterwards.
+Bodies are copied byte-for-byte, with two mechanical edits:
 
-Known cosmetic issue: cross-references inside these bodies use the upstream
-plugin namespace (`android-skills:<name>`). Seven of those names exist here, but
-`android-dev`, `kotlin-flows` and `kmp-ktor` do not, so a "Related" line may point
-at a skill this repository does not ship. Left as-is so the bodies stay identical
-to upstream.
+1. `triggers:` was added, because the upstream set declares `description` alone and
+   this repository requires every skill to declare `paths:` or `triggers:`.
+2. `android-skills:<name>` cross-references were retargeted to the local skill
+   name, because the upstream plugin namespace does not exist here. Four names
+   needed a substitute: `android-dev` → `android-clean-architecture`,
+   `kotlin-flows` → `kotlin-coroutines-flows`, `kmp-ktor` → `kotlin-ktor-patterns`,
+   `kmp-boundaries` → `compose-multiplatform-patterns`.
+
+If you re-sync from upstream, re-apply both edits; `python3 scripts/validate_skills.py`
+catches a missed trigger block but not a missed cross-reference.
 
 | Skill | Purpose | Triggers |
 | --- | --- | --- |
@@ -172,6 +179,9 @@ to upstream.
 | datastore | Preferences vs Typed vs Room choice, corruption recovery, serializers, KMP file-path factories, SharedPreferences migration | `datastore`, `sharedpreferences migration` |
 | koin | Module declarations, `verify()` graph check, ViewModel injection in Compose, Koin versus Hilt boundary | `koin`, `koinmodule`, `startkoin` |
 | modularization | Declare at the lowest visibility that compiles: `private` → `internal` → `public`, and why Kotlin's public default leaks module API | `modularisasi`, `module boundary`, `internal visibility`, `public atau internal` |
+| android-debugging | Root cause before fix: crashes, ANRs, obfuscated release stack traces with the mapping file, and values that go wrong across several layers | `crash android`, `anr`, `stack trace r8`, `ui state salah` |
+| paging | Paging 3 wiring: `PagingSource`, `Pager`, `RemoteMediator` for offline-first lists, `LazyPagingItems` in `LazyColumn`, and `TestPager` assertions | `paging 3`, `infinite scroll`, `lazyitems`, `remote mediator` |
+| coil-compose | Coil 3 image loading in Compose and Compose Multiplatform: `AsyncImage` versus `SubcomposeAsyncImage`, request configuration, placeholder/error states, list performance | `coil 3`, `asyncimage`, `image loading compose` |
 
 Bundled files: `constraint-driven-development` ships `scripts/quality-gate.mjs`
 and `references/floor-guard.md`; `doubt-driven-development` ships
@@ -294,14 +304,16 @@ The Android build and data skills come from a second source:
 ```bash
 git clone --depth 1 https://github.com/rcosteira79/android-skills.git /tmp/andskills
 for s in android-gradle-logic gradle-build-performance android-data-layer android-retrofit \
-         android-testing datastore koin modularization; do
+         android-testing datastore koin modularization android-debugging paging coil-compose; do
   cp -r "/tmp/andskills/plugins/android-skills/skills/$s" "skills/$s"
 done
 ```
 
 That copy drops the `triggers:` blocks, because upstream declares `description`
-alone. Re-add them from the table above before committing, or the skills become
-model-invocable only.
+alone, and it brings back the `android-skills:<name>` cross-references. Re-add the
+trigger blocks from the table above and retarget the cross-references to local
+names, or the skills become model-invocable only and their "Related" lines point
+at names that do not exist here.
 
 Then review the diff before committing: upstream changes may add instructions
 that run scripts or read secrets.
@@ -316,4 +328,5 @@ Costeira ([source](https://github.com/rcosteira79/android-skills)).
 The Android and VPN skills and the Android delivery skills were written for this
 repository and are MIT licensed, Copyright (c) 2026 rollinkxx.
 See [LICENSE](LICENSE). For the imported sets this repository copies skill bodies
-unchanged; the only edit is the `triggers:` block added to the rcosteira79 set.
+unchanged; the only edits are the `triggers:` block and the retargeted
+`android-skills:<name>` cross-references in the rcosteira79 set.
