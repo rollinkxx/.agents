@@ -8,9 +8,12 @@ here are loaded, so the catalog stays small.
 
 ## Contents
 
-40 curated, coding-focused skills taken from
+39 curated, coding-focused skills taken from
 [affaan-m/ECC](https://github.com/affaan-m/ECC) at commit
 `4adeee6732a12d1540f49a4d50a38ce8c97f9a53`.
+
+1 debugging skill adapted from [obra/superpowers](https://github.com/obra/superpowers)
+(`systematic-debugging`, one cross-reference line changed).
 
 7 workflow skills taken from
 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) at commit
@@ -70,8 +73,8 @@ These fill gaps the sets above do not cover: requirements elicitation,
 written specs, a recorded quality bar, adversarial doubt, production
 observability, accessibility, and deprecation. They follow the same trigger
 convention as the rest of this repository: plain phrase triggers, no slash
-triggers, no `paths:`. Names were checked against the 40 skills above and
-against the built-in public catalog; no duplicates.
+triggers, no `paths:`. Names were checked against the 39 ECC skills, the one
+superpowers skill and the built-in public catalog; no duplicates.
 
 | Skill | Purpose | Triggers |
 | --- | --- | --- |
@@ -318,11 +321,33 @@ at names that do not exist here.
 Then review the diff before committing: upstream changes may add instructions
 that run scripts or read secrets.
 
+### Drift status
+
+Last checked 2026-12-31, comparing each local body against upstream at the
+recorded commit and at upstream `HEAD`. Every local body matches its recorded
+commit, so the copies are faithful. Eight skills have newer upstream content:
+
+| Skill | Upstream | Change since the recorded commit |
+| --- | --- | --- |
+| `security-review` | ECC | +112 lines: secret-rotation guidance, a verification-steps section |
+| `verification-loop` | ECC | +133 lines: restructured into numbered phases with a "when to activate" gate |
+| `e2e-testing` | ECC | +17 lines: "Verify the Test Target" and run-scoped artifact capture |
+| `typescript-patterns` | ECC | -115 lines: upstream trimmed the file, including "Interfaces vs. Type Aliases" |
+| `tdd-workflow` | ECC | +1 line: check `git branch --show-current` before the first checkpoint commit |
+| `spec-driven-development` | addyosmani | +2 lines: ASCII flow diagram reworked |
+| `constraint-driven-development` | addyosmani | wording: the `osv-scanner` gate now fails on any known vulnerability, not severity only |
+| `deprecation-and-migration` | addyosmani | wording: expand/contract step rewritten |
+
+None of these are synced yet. Each one changes what the agent does, so sync them
+one PR per set with the diff reviewed, not as a bulk copy.
+
 ## License
 
 The ECC skill content is MIT licensed, Copyright (c) 2026 Affaan Mustafa.
 The workflow skills are MIT licensed, Copyright (c) 2025 Addy Osmani
 ([source](https://github.com/addyosmani/agent-skills)).
+`systematic-debugging` is MIT licensed, Copyright (c) 2025 Jesse Vincent
+([source](https://github.com/obra/superpowers)).
 The Android build and data skills are MIT licensed, Copyright (c) Ricardo
 Costeira ([source](https://github.com/rcosteira79/android-skills)).
 The Android and VPN skills and the Android delivery skills were written for this
