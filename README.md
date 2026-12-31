@@ -23,6 +23,12 @@ here are loaded, so the catalog stays small.
 5 Android delivery skills written for this repository on 2026-12-31 after a
 catalog gap review (see Android delivery skills below).
 
+8 Android build and data skills taken from
+[rcosteira79/android-skills](https://github.com/rcosteira79/android-skills) at
+commit `fa39ae26f224fac45b32280f66ac839ae57b4c64` (see Android build and data
+skills below). Skill bodies are copied unchanged; only `triggers:` was added to
+their frontmatter.
+
 ### Path-triggered (fire when a matching file is touched)
 
 | Skill | Globs |
@@ -135,6 +141,37 @@ while `android-instrumentation-testing` covers what a test must prove;
 submission surface while `android-vpn-compliance` covers the `VpnService`
 lifecycle itself.
 
+### Android build and data skills (imported)
+
+Taken from [rcosteira79/android-skills](https://github.com/rcosteira79/android-skills)
+at commit `fa39ae26f224fac45b32280f66ac839ae57b4c64`, MIT licensed. The eight
+below were selected because the catalog had no coverage of the build system, the
+data layer, networking, dependency injection or Compose-level testing; the other
+thirteen in that set were skipped as duplicates of `kotlin-*`,
+`compose-multiplatform-patterns` and the delivery skills above.
+
+Bodies are copied byte-for-byte. Only `triggers:` was added, because the upstream
+set declares `description` alone and this repository requires every skill to
+declare `paths:` or `triggers:`. If you re-sync from upstream, re-add the trigger
+blocks afterwards.
+
+Known cosmetic issue: cross-references inside these bodies use the upstream
+plugin namespace (`android-skills:<name>`). Seven of those names exist here, but
+`android-dev`, `kotlin-flows` and `kmp-ktor` do not, so a "Related" line may point
+at a skill this repository does not ship. Left as-is so the bodies stay identical
+to upstream.
+
+| Skill | Purpose | Triggers |
+| --- | --- | --- |
+| android-gradle-logic | Convention plugins inside a `build-logic/` composite build, version catalogs, and the AGP 9 wiring deltas | `convention plugin`, `version catalog`, `build-logic`, `libs.versions.toml`, `gradle konvensi` |
+| gradle-build-performance | Measure-then-change workflow: build scans, configuration cache, kapt to KSP, cache misses, CI build time | `build scan`, `configuration cache`, `kapt to ksp`, `build lambat`, `gradle lambat` |
+| android-data-layer | Repository as the error boundary, sealed `DataError`, Result placement, Room in `commonMain` with per-target KSP | `lapisan data`, `room database`, `repository error boundary`, `sealed dataerror` |
+| android-retrofit | Suspend service interfaces, OkHttp configuration, converter setup, and where to catch `HttpException` | `retrofit`, `okhttp interceptor`, `mockwebserver`, `http service kotlin` |
+| android-testing | RED-GREEN-REFACTOR foundation plus the Android/KMP traps: Compose test dispatching, semantics-first selectors, test clock, screenshot determinism | `compose test`, `robolectric`, `screenshot test`, `test scheduler compose` |
+| datastore | Preferences vs Typed vs Room choice, corruption recovery, serializers, KMP file-path factories, SharedPreferences migration | `datastore`, `sharedpreferences migration` |
+| koin | Module declarations, `verify()` graph check, ViewModel injection in Compose, Koin versus Hilt boundary | `koin`, `koinmodule`, `startkoin` |
+| modularization | Declare at the lowest visibility that compiles: `private` → `internal` → `public`, and why Kotlin's public default leaks module API | `modularisasi`, `module boundary`, `internal visibility`, `public atau internal` |
+
 Bundled files: `constraint-driven-development` ships `scripts/quality-gate.mjs`
 and `references/floor-guard.md`; `doubt-driven-development` ships
 `references/shared/orchestration-patterns.md`; `observability-and-instrumentation`
@@ -241,6 +278,20 @@ git clone --depth 1 https://github.com/affaan-m/ECC.git /tmp/ecc
 for s in $(ls skills); do cp -r "/tmp/ecc/skills/$s" "skills/$s"; done
 ```
 
+The Android build and data skills come from a second source:
+
+```bash
+git clone --depth 1 https://github.com/rcosteira79/android-skills.git /tmp/andskills
+for s in android-gradle-logic gradle-build-performance android-data-layer android-retrofit \
+         android-testing datastore koin modularization; do
+  cp -r "/tmp/andskills/plugins/android-skills/skills/$s" "skills/$s"
+done
+```
+
+That copy drops the `triggers:` blocks, because upstream declares `description`
+alone. Re-add them from the table above before committing, or the skills become
+model-invocable only.
+
 Then review the diff before committing: upstream changes may add instructions
 that run scripts or read secrets.
 
@@ -249,7 +300,9 @@ that run scripts or read secrets.
 The ECC skill content is MIT licensed, Copyright (c) 2026 Affaan Mustafa.
 The workflow skills are MIT licensed, Copyright (c) 2025 Addy Osmani
 ([source](https://github.com/addyosmani/agent-skills)).
+The Android build and data skills are MIT licensed, Copyright (c) Ricardo
+Costeira ([source](https://github.com/rcosteira79/android-skills)).
 The Android and VPN skills and the Android delivery skills were written for this
 repository and are MIT licensed, Copyright (c) 2026 rollinkxx.
-See [LICENSE](LICENSE). For the imported sets this repository only selects
-skills; it does not modify the skill text.
+See [LICENSE](LICENSE). For the imported sets this repository copies skill bodies
+unchanged; the only edit is the `triggers:` block added to the rcosteira79 set.
