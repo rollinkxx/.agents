@@ -12,9 +12,9 @@ here are loaded, so the catalog stays small.
 [affaan-m/ECC](https://github.com/affaan-m/ECC) at commit
 `e6e43109fa6c1226ccdfa479bb968d3fa311b21e`.
 
-1 debugging skill adapted from [obra/superpowers](https://github.com/obra/superpowers)
-at commit `522986dabe61efd8bee711a6ffe30df679cf6195` (`systematic-debugging`, one
-cross-reference line changed).
+15 skills taken from [obra/superpowers](https://github.com/obra/superpowers)
+at commit `522986dabe61efd8bee711a6ffe30df679cf6195` (see Superpowers skills
+below; `systematic-debugging` keeps its one localised cross-reference line).
 
 7 workflow skills taken from
 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) at commit
@@ -74,9 +74,10 @@ at commit `558baad362af1352fb24c7998d758ba15ed8d581`, MIT licensed
 | Quality & verification | coding-standards, tdd-workflow, e2e-testing, verification-loop, production-audit, codebase-onboarding |
 | Architecture | hexagonal-architecture |
 | Security | security-review, agent-security-hardening |
-| Debugging | systematic-debugging, diagnosing-bugs |
+| Debugging | systematic-debugging, diagnosing-bugs, diagnosing-superpowers |
 | Agents / LLM | agent-architecture-audit, mcp-server-patterns |
 | Documents & office | docx, pdf, pptx, xlsx, mcp-builder |
+| Superpowers workflow | using-superpowers, brainstorming, writing-plans, executing-plans, subagent-driven-development, dispatching-parallel-agents, test-driven-development, verification-before-completion, finishing-a-development-branch, using-git-worktrees, requesting-code-review, receiving-code-review, writing-skills |
 
 ### Workflow skills
 
@@ -268,6 +269,51 @@ reproduction template the body references) and `agents/openai.yaml`.
 Trigger words were checked against every other skill in this repository; none
 repeat a word already owned (`diagnose`, `bugs`, `debug`, `cause` and `loop`
 appear in no other skill's triggers), so a match injects only this skill.
+
+### Superpowers skills (imported)
+
+The remaining fourteen skills from
+[obra/superpowers](https://github.com/obra/superpowers) at commit
+`522986dabe61efd8bee711a6ffe30df679cf6195`, MIT licensed, joining
+`systematic-debugging` which was already here. They were previously enabled
+through the OpenHands Cloud Marketplace; they now live only in this
+repository so the set is version-controlled, validated, and cannot conflict
+with a marketplace copy. The marketplace registrations should be removed.
+
+The set is internally cross-referenced (`executing-plans` routes to
+`writing-plans`, `subagent-driven-development`, `using-git-worktrees`,
+`test-driven-development`, `systematic-debugging` and
+`verification-before-completion`; `brainstorming` hands off to
+`writing-plans`; `writing-skills` routes to `test-driven-development`), which
+is why all fifteen are imported together rather than cherry-picked.
+
+| Skill | Purpose | Triggers |
+| --- | --- | --- |
+| using-superpowers | Entry point: find and invoke the right skill before responding | `using superpowers`, `which skill applies`, `find the right skill` |
+| brainstorming | Design before building: questions, options, and an approved design | `brainstorming`, `ideate`, `clarify requirements` |
+| writing-plans | Turn an approved spec into a step-by-step implementation plan | `write a plan`, `implementation plan`, `plan this feature` |
+| executing-plans | Execute a plan inline, task by task, with checkpoints | `execute this plan`, `run the plan`, `implementing the plan` |
+| subagent-driven-development | Execute a plan by dispatching one subagent per task with review gates | `subagent driven`, `delegate to subagents`, `parallel subagents` |
+| dispatching-parallel-agents | Fan independent tasks out to parallel agents | `parallel agents`, `independent tasks`, `dispatch agents` |
+| test-driven-development | Red-green-refactor: failing test first, then the minimal fix | `test driven`, `red green refactor` |
+| verification-before-completion | Evidence before claims: run the checks before saying work is done | `verify before claiming`, `evidence before claims`, `check before done` |
+| finishing-a-development-branch | Decide how completed work integrates: merge, PR, or discard | `finish this branch`, `merge this branch`, `branch is done` |
+| using-git-worktrees | Isolated workspace per feature via native worktrees or git fallback | `git worktree`, `isolated workspace`, `worktree setup` |
+| requesting-code-review | Ask for review at the right moment, with the right context | `request a review`, `review my changes`, `review this pr` |
+| receiving-code-review | Handle feedback with verification, not blind agreement | `review feedback`, `incorporate review`, `address review comments` |
+| writing-skills | Author and test new skills before deployment | `write a skill`, `create a new skill`, `author a skill` |
+| diagnosing-superpowers | Diagnose a failed superpowers session from its transcripts | `diagnosing superpowers`, `superpowers session failed`, `skill did not fire` |
+
+Bodies are copied byte-for-byte; the only edit is the added `triggers:` block
+and `metadata.origin` line, matching the existing `systematic-debugging`.
+`tdd cycle` was deliberately not used as a trigger for
+`test-driven-development`: it contains the single word `tdd`, which
+`tdd-workflow` already owns. Bundled files ride along unchanged:
+`brainstorming` ships its visual-companion server and templates,
+`diagnosing-superpowers` its prompts/references/templates,
+`subagent-driven-development` its reviewer prompts and scripts,
+`executing-plans` its task scripts, and `writing-skills` its references and
+graph renderer.
 
 ## Trigger policy
 
@@ -463,8 +509,8 @@ The validator fails until all three are done.
 The ECC skill content is MIT licensed, Copyright (c) 2026 Affaan Mustafa.
 The workflow skills are MIT licensed, Copyright (c) 2025 Addy Osmani
 ([source](https://github.com/addyosmani/agent-skills)).
-`systematic-debugging` is MIT licensed, Copyright (c) 2025 Jesse Vincent
-([source](https://github.com/obra/superpowers)).
+The fifteen superpowers skills are MIT licensed, Copyright (c) 2025 Jesse
+Vincent ([source](https://github.com/obra/superpowers)).
 The document and MCP skills are Apache 2.0, Copyright Anthropic
 ([source](https://github.com/anthropics/skills)); each keeps its upstream
 `LICENSE.txt`, and bundled third-party components are listed in that repository's
