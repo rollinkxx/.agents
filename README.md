@@ -16,7 +16,7 @@ here are loaded, so the catalog stays small.
 at commit `522986dabe61efd8bee711a6ffe30df679cf6195` (see Superpowers skills
 below; `systematic-debugging` keeps its one localised cross-reference line).
 
-7 workflow skills taken from
+10 workflow skills taken from
 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) at commit
 `abeb209c43eb9fff62ab078d48c16d8d11d6257c` (see Workflow skills below).
 
@@ -71,10 +71,10 @@ at commit `558baad362af1352fb24c7998d758ba15ed8d581`, MIT licensed
 | Android device & VPN | android-instrumentation-testing, android-vpn-compliance, wireguard-tunnel-forensics |
 | Python & frontend | python-testing, fastapi-patterns, react-patterns, react-native-patterns |
 | API / data / infra | api-design, postgres-patterns, redis-patterns, error-handling |
-| Quality & verification | coding-standards, tdd-workflow, e2e-testing, verification-loop, production-audit, codebase-onboarding |
+| Quality & verification | coding-standards, tdd-workflow, e2e-testing, verification-loop, production-audit, codebase-onboarding, code-review-and-quality, performance-optimization |
 | Architecture | hexagonal-architecture |
 | Security | security-review, agent-security-hardening |
-| Debugging | systematic-debugging, diagnosing-bugs, diagnosing-superpowers |
+| Debugging | systematic-debugging, diagnosing-bugs, diagnosing-superpowers, debugging-and-error-recovery |
 | Agents / LLM | agent-architecture-audit, mcp-server-patterns |
 | Documents & office | docx, pdf, pptx, xlsx, mcp-builder |
 | Superpowers workflow | using-superpowers, brainstorming, writing-plans, executing-plans, subagent-driven-development, dispatching-parallel-agents, test-driven-development, verification-before-completion, finishing-a-development-branch, using-git-worktrees, requesting-code-review, receiving-code-review, writing-skills |
@@ -97,6 +97,9 @@ superpowers skill and the built-in public catalog; no duplicates.
 | observability-and-instrumentation | Adds logging, metrics, and tracing alongside the feature | `add telemetry`, `structured logging` |
 | accessibility-engineering | Audits and remediates WCAG 2.2 AA violations | `wcag audit`, `accessibility audit` |
 | deprecation-and-migration | Removes old systems and migrates users without breaking them | `deprecation plan`, `sunset this api` |
+| debugging-and-error-recovery | Structured triage for test failures, build breaks, and runtime errors: reproduce, localize, reduce, fix root cause, guard with a regression test | `error recovery`, `triage error`, `what broke`, `test failure triage` |
+| code-review-and-quality | Multi-axis review (correctness, readability, architecture, security, performance) before merge | `code review quality`, `multi-axis review`, `review before merge` |
+| performance-optimization | Measure-first optimization across frontend, backend, queries, and databases | `performance tuning`, `optimize performance`, `n+1 query`, `core web vitals` |
 
 No trigger reuses a word owned by another skill (`quality`, `gate`, `audit`,
 `telemetry`, `deprecation` and the rest are unused elsewhere in this repository
