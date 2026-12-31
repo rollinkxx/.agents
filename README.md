@@ -91,8 +91,9 @@ and in the built-in catalog), so a match injects only the intended skill.
 Written from a real stability audit rather than adapted from another set. Each
 one encodes a failure that cost CI cycles: a test that never triggered the
 behaviour it measured, a condition that was silently never applied, and a
-"connected" state that carried no data. Trigger words were checked against the
-47 skills above and the built-in catalog; none repeat a word already owned.
+"connected" state that carried no data. Trigger words were checked against every
+other skill in this repository and the built-in catalog; none repeat a word
+already owned.
 
 | Skill | Purpose | Triggers |
 | --- | --- | --- |
@@ -238,29 +239,39 @@ Consequences worth remembering:
 
 ## Validating a change
 
+`scripts/validate_skills.py` checks everything that can be checked without a
+conversation, and CI runs it on every pull request and on every push to `main`
+(`.github/workflows/validate-skills.yml`):
+
+```bash
+python3 -m pip install pyyaml
+python3 scripts/validate_skills.py
+```
+
+It fails on any of:
+
+1. missing frontmatter, or YAML that does not parse;
+2. `name` that differs from the directory name, or a missing `description`;
+3. a skill that declares neither `triggers:` nor `paths:`, or declares both;
+4. a trigger phrase declared by two skills;
+5. a trigger phrase that contains another skill's single-word trigger;
+6. a path glob declared by two skills;
+7. a skill that is not mentioned in this README.
+
 `quick_validate.py` from the public `skill-creator` skill rejects `triggers` as an
 unknown key, because it enforces the Anthropic AgentSkills allowlist
 (`allowed-tools`, `description`, `license`, `metadata`, `name`) and does not know
-the OpenHands extensions. Do not treat that error as a defect. Validate the
-frontmatter directly instead:
+the OpenHands extensions. Do not treat that error as a defect; the script above is
+the authority here.
 
-```bash
-python3 -c "
-import re, yaml, sys
-t = open(sys.argv[1]).read()
-m = re.match(r'---\n(.*?)\n---\n', t, re.S)
-print(yaml.safe_load(m.group(1)))
-" skills/<skill-name>/SKILL.md
-```
+Two things the script cannot check, so do them by hand before opening a PR:
 
-Before opening a PR that adds a skill:
-
-1. `name` matches the directory name.
-2. No other skill in this repository or in the built-in catalog uses the same name.
-3. No trigger duplicates an existing trigger, and no trigger phrase contains a
-   word that is another skill's single-word trigger.
-4. A new conversation loads the skill: type one trigger phrase and confirm
-   `Triggered Skill Knowledge`.
+1. No other skill in the built-in catalog uses the same name. The script only sees
+   this repository.
+2. A new conversation loads the skill: type one trigger phrase and confirm
+   `Triggered Skill Knowledge`. A conversation started in the sandbox of an
+   existing one costs no daily quota; the catalog is snapshotted when the
+   conversation starts, so an old conversation will not show the change.
 
 ## Layout
 
