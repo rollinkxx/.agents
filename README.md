@@ -39,6 +39,10 @@ cross-references were retargeted to skills that exist in this repository.
 `719bc4d770751e89b8937629f83a2f87bcdef070`, Apache 2.0 (see Document and MCP
 skills below).
 
+1 debugging skill taken from [mattpocock/skills](https://github.com/mattpocock/skills)
+at commit `558baad362af1352fb24c7998d758ba15ed8d581`, MIT licensed
+(`diagnosing-bugs`, see Debugging skill below).
+
 ### Path-triggered (fire when a matching file is touched)
 
 | Skill | Globs |
@@ -70,7 +74,7 @@ skills below).
 | Quality & verification | coding-standards, tdd-workflow, e2e-testing, verification-loop, production-audit, codebase-onboarding |
 | Architecture | hexagonal-architecture |
 | Security | security-review, agent-security-hardening |
-| Debugging | systematic-debugging |
+| Debugging | systematic-debugging, diagnosing-bugs |
 | Agents / LLM | agent-architecture-audit, mcp-server-patterns |
 | Documents & office | docx, pdf, pptx, xlsx, mcp-builder |
 
@@ -244,6 +248,27 @@ API directly, `academy-guide` recommends Claude Academy courses, and
 `verification-before-completion`. `doc-coauthoring` ships no `LICENSE.txt` and
 declares no licence, so it cannot be redistributed here.
 
+### Debugging skill (imported)
+
+Taken from [mattpocock/skills](https://github.com/mattpocock/skills) at commit
+`558baad362af1352fb24c7998d758ba15ed8d581`, MIT licensed. It complements
+`systematic-debugging`: where that skill mandates a four-phase root-cause
+investigation, this one builds a tight pass/fail feedback loop first and
+refuses to hypothesise without one, then minimises, ranks 3–5 falsifiable
+hypotheses, instruments one variable at a time, and fixes at a correct seam
+with a regression test.
+
+| Skill | Purpose | Triggers |
+| --- | --- | --- |
+| diagnosing-bugs | Feedback-loop-first diagnosis for hard bugs and performance regressions: build a red-capable loop, minimise, hypothesise, instrument, fix, clean up | `diagnose`, `diagnosing bugs`, `debug this`, `root cause`, `feedback loop` |
+
+Body copied byte-for-byte; the only edit is the added `triggers:` block.
+Bundled files: `scripts/hitl-loop.template.sh` (the human-in-the-loop
+reproduction template the body references) and `agents/openai.yaml`.
+Trigger words were checked against every other skill in this repository; none
+repeat a word already owned (`diagnose`, `bugs`, `debug`, `cause` and `loop`
+appear in no other skill's triggers), so a match injects only this skill.
+
 ## Trigger policy
 
 Every skill in this repository currently declares either `paths:` (one skill per
@@ -383,6 +408,7 @@ now matches the commit recorded above:
 | `rcosteira79/android-skills` | `fa39ae26f224fac45b32280f66ac839ae57b4c64` | 2026-12-31 |
 | `obra/superpowers` | `522986dabe61efd8bee711a6ffe30df679cf6195` | 2026-12-31 |
 | `anthropics/skills` | `719bc4d770751e89b8937629f83a2f87bcdef070` | 2026-12-31 |
+| `mattpocock/skills` | `558baad362af1352fb24c7998d758ba15ed8d581` | 2027-01-01 |
 
 What that sync changed, for anyone reviewing it later:
 
@@ -445,6 +471,8 @@ The document and MCP skills are Apache 2.0, Copyright Anthropic
 [THIRD_PARTY_NOTICES.md](https://github.com/anthropics/skills/blob/main/THIRD_PARTY_NOTICES.md).
 The Android build and data skills are MIT licensed, Copyright (c) Ricardo
 Costeira ([source](https://github.com/rcosteira79/android-skills)).
+`diagnosing-bugs` is MIT licensed, Copyright (c) 2026 Matt Pocock
+([source](https://github.com/mattpocock/skills)).
 The Android and VPN skills and the Android delivery skills were written for this
 repository and are MIT licensed, Copyright (c) 2026 rollinkxx.
 See [LICENSE](LICENSE). For the imported sets this repository copies skill bodies
