@@ -1,0 +1,121 @@
+{
+  "upstreams": [
+    {
+      "name": "affaan-m/ECC",
+      "url": "https://github.com/affaan-m/ECC",
+      "recorded_commit": "e6e43109fa6c1226ccdfa479bb968d3fa311b21e",
+      "skill_root": "skills",
+      "skills": [
+        "agent-architecture-audit",
+        "agent-security-hardening",
+        "android-clean-architecture",
+        "api-design",
+        "architecture-decision-records",
+        "codebase-onboarding",
+        "coding-standards",
+        "compose-multiplatform-patterns",
+        "contract-first",
+        "cpp-coding-standards",
+        "dart-flutter-patterns",
+        "database-migrations",
+        "dotnet-patterns",
+        "e2e-testing",
+        "error-handling",
+        "fastapi-patterns",
+        "golang-patterns",
+        "hexagonal-architecture",
+        "java-coding-standards",
+        "kotlin-coroutines-flows",
+        "kotlin-ktor-patterns",
+        "kotlin-patterns",
+        "kotlin-testing",
+        "laravel-patterns",
+        "mcp-server-patterns",
+        "postgres-patterns",
+        "production-audit",
+        "python-patterns",
+        "python-testing",
+        "rails-patterns",
+        "react-native-patterns",
+        "react-patterns",
+        "redis-patterns",
+        "rust-patterns",
+        "security-review",
+        "swiftui-patterns",
+        "tdd-workflow",
+        "typescript-patterns",
+        "verification-loop"
+      ]
+    },
+    {
+      "name": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "recorded_commit": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+      "skill_root": "skills",
+      "skills": [
+        "accessibility-engineering",
+        "constraint-driven-development",
+        "deprecation-and-migration",
+        "doubt-driven-development",
+        "interview-me",
+        "observability-and-instrumentation",
+        "spec-driven-development"
+      ]
+    },
+    {
+      "name": "rcosteira79/android-skills",
+      "url": "https://github.com/rcosteira79/android-skills",
+      "recorded_commit": "fa39ae26f224fac45b32280f66ac839ae57b4c64",
+      "skill_root": "plugins/android-skills/skills",
+      "skills": [
+        "android-data-layer",
+        "android-debugging",
+        "android-gradle-logic",
+        "android-retrofit",
+        "android-testing",
+        "coil-compose",
+        "datastore",
+        "gradle-build-performance",
+        "koin",
+        "modularization",
+        "paging"
+      ],
+      "crossref_map": {
+        "android-data-layer": "android-skills:android-data-layer",
+        "android-retrofit": "android-skills:android-retrofit",
+        "android-gradle-logic": "android-skills:android-gradle-logic",
+        "compose-multiplatform-patterns": "android-skills:kmp-boundaries",
+        "kotlin-coroutines-flows": "android-skills:kotlin-flows",
+        "android-clean-architecture": "android-skills:android-dev",
+        "kotlin-ktor-patterns": "android-skills:kmp-ktor"
+      }
+    },
+    {
+      "name": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "recorded_commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "skill_root": "skills",
+      "skills": [
+        "systematic-debugging"
+      ],
+      "body_edits": {
+        "systematic-debugging": [
+          [
+            "Phase 4, step 5",
+            "Phase 4.5"
+          ]
+        ]
+      }
+    }
+  ],
+  "written_here": [
+    "android-ci-github",
+    "android-emulator",
+    "android-instrumentation-testing",
+    "android-play-compliance",
+    "android-release-pipeline",
+    "android-vpn-compliance",
+    "compose-navigation",
+    "wireguard-tunnel-forensics"
+  ]
+}
