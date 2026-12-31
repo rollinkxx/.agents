@@ -160,6 +160,24 @@
         "research",
         "tdd"
       ]
+    },
+    {
+      "name": "wshobson/agents (developer-essentials)",
+      "url": "https://github.com/wshobson/agents",
+      "recorded_commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "skill_root": "plugins/developer-essentials/skills",
+      "skills": [
+        "debugging-strategies"
+      ]
+    },
+    {
+      "name": "wshobson/agents (agent-teams)",
+      "url": "https://github.com/wshobson/agents",
+      "recorded_commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "skill_root": "plugins/agent-teams/skills",
+      "skills": [
+        "parallel-debugging"
+      ]
     }
   ],
   "written_here": [
