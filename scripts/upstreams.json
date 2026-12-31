@@ -153,10 +153,12 @@
       "recorded_commit": "558baad362af1352fb24c7998d758ba15ed8d581",
       "skill_root": "skills/engineering",
       "skills": [
+        "code-review",
         "diagnosing-bugs",
         "domain-modeling",
         "improve-codebase-architecture",
-        "research"
+        "research",
+        "tdd"
       ]
     }
   ],

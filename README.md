@@ -39,7 +39,7 @@ cross-references were retargeted to skills that exist in this repository.
 `719bc4d770751e89b8937629f83a2f87bcdef070`, Apache 2.0 (see Document and MCP
 skills below).
 
-4 skills taken from [mattpocock/skills](https://github.com/mattpocock/skills)
+6 skills taken from [mattpocock/skills](https://github.com/mattpocock/skills)
 at commit `558baad362af1352fb24c7998d758ba15ed8d581`, MIT licensed
 (see Debugging and domain-modeling skills below).
 
@@ -72,7 +72,7 @@ at commit `558baad362af1352fb24c7998d758ba15ed8d581`, MIT licensed
 | Python & frontend | python-testing, fastapi-patterns, react-patterns, react-native-patterns, react-testing, vite-patterns, vue-patterns, nextjs-turbopack |
 | API / data / infra | api-design, postgres-patterns, redis-patterns, error-handling, kubernetes-patterns, terraform-patterns |
 | Java backend | springboot-patterns, springboot-tdd, springboot-verification |
-| Quality & verification | coding-standards, tdd-workflow, e2e-testing, verification-loop, production-audit, codebase-onboarding, code-review-and-quality, performance-optimization, rust-testing |
+| Quality & verification | coding-standards, tdd-workflow, e2e-testing, verification-loop, production-audit, codebase-onboarding, code-review-and-quality, performance-optimization, rust-testing, tdd, code-review |
 | Architecture | hexagonal-architecture, improve-codebase-architecture, domain-modeling |
 | Security | security-review, agent-security-hardening |
 | Debugging | systematic-debugging, diagnosing-bugs, diagnosing-superpowers, debugging-and-error-recovery |
@@ -274,6 +274,8 @@ with a regression test.
 | improve-codebase-architecture | Scan a codebase for deepening opportunities, present them as a visual HTML report, then work through the chosen one | `improve architecture`, `deepen codebase`, `architecture scan` |
 | domain-modeling | Build and sharpen the project's domain model: challenge terms, invent edge cases, keep GLOSSARY.md and ADRs current | `domain model`, `glossary terms`, `sharpen terminology`, `ubiquitous language` |
 | research | Investigate a question against high-trust primary sources and capture findings as a Markdown file in the repo | `research this`, `deep research`, `investigate question`, `primary sources` |
+| tdd | Test-driven development as red-green loop discipline: tests at pre-agreed seams, anti-patterns (implementation-coupled, tautological, mock drift, horizontal slicing), vertical slices | `test-first development`, `integration tests first`, `tests worth keeping`, `mocking strategy` |
+| code-review | Two-axis review of changes since a fixed point: Standards (repo standards + Fowler smell baseline) and Spec (match to originating issue/spec), run as parallel sub-agents | `review since`, `two-axis review`, `standards and spec review`, `review this branch` |
 
 Body copied byte-for-byte; the only edit is the added `triggers:` block.
 Bundled files: `diagnosing-bugs` ships `scripts/hitl-loop.template.sh` (the
@@ -281,7 +283,8 @@ human-in-the-loop reproduction template the body references) and
 `agents/openai.yaml`; `improve-codebase-architecture` ships `HTML-REPORT.md`
 and `agents/openai.yaml`; `domain-modeling` ships `ADR-FORMAT.md`,
 `GLOSSARY-FORMAT.md`, and `agents/openai.yaml`; `research` ships
-`agents/openai.yaml`. `improve-codebase-architecture` keeps its upstream
+`agents/openai.yaml`; `tdd` ships `tests.md`, `mocking.md`, and
+`agents/openai.yaml`; `code-review` ships `agents/openai.yaml`. `improve-codebase-architecture` keeps its upstream
 `disable-model-invocation: true`, so it loads by trigger or by name, not by
 model discretion.
 Trigger words were checked against every other skill in this repository; none
