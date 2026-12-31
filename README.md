@@ -43,6 +43,10 @@ skills below).
 at commit `558baad362af1352fb24c7998d758ba15ed8d581`, MIT licensed
 (see Debugging and domain-modeling skills below).
 
+2 skills taken from [wshobson/agents](https://github.com/wshobson/agents) at commit
+`6bd882757248cbe78282d8625b61fec169bf3045`, MIT licensed (see Debugging
+reference skills below).
+
 ### Path-triggered (fire when a matching file is touched)
 
 | Skill | Globs |
@@ -75,7 +79,7 @@ at commit `558baad362af1352fb24c7998d758ba15ed8d581`, MIT licensed
 | Quality & verification | coding-standards, tdd-workflow, e2e-testing, verification-loop, production-audit, codebase-onboarding, code-review-and-quality, performance-optimization, rust-testing, tdd, code-review |
 | Architecture | hexagonal-architecture, improve-codebase-architecture, domain-modeling |
 | Security | security-review, agent-security-hardening |
-| Debugging | systematic-debugging, diagnosing-bugs, diagnosing-superpowers, debugging-and-error-recovery |
+| Debugging | systematic-debugging, diagnosing-bugs, diagnosing-superpowers, debugging-and-error-recovery, debugging-strategies, parallel-debugging |
 | Research | research |
 | Agents / LLM | agent-architecture-audit, mcp-server-patterns |
 | Documents & office | docx, pdf, pptx, xlsx, mcp-builder |
@@ -291,6 +295,25 @@ Trigger words were checked against every other skill in this repository; none
 repeat a word already owned (`diagnose`, `bugs`, `debug`, `cause` and `loop`
 appear in no other skill's triggers), so a match injects only this skill.
 
+### Debugging reference skills (imported)
+
+Taken from [wshobson/agents](https://github.com/wshobson/agents) at commit
+`6bd882757248cbe78282d8625b61fec169bf3045`, MIT licensed. `debugging-strategies`
+covers scientific-method debugging, profiling tools, crash dumps and memory
+leaks; `parallel-debugging` applies Analysis of Competing Hypotheses with
+parallel investigation and root-cause arbitration.
+
+| Skill | Purpose | Triggers |
+| --- | --- | --- |
+| debugging-strategies | Systematic debugging techniques, profiling tools, crash-dump and memory-leak investigation across any stack | `debugging strategies`, `profiling tools`, `crash dumps`, `memory leaks` |
+| parallel-debugging | Debug complex issues with competing hypotheses, parallel investigation, evidence collection and root-cause arbitration (ACH) | `parallel debugging`, `competing hypotheses`, `hypothesis testing`, `root cause arbitration` |
+
+Bodies are copied byte-for-byte; the only edit is the added `triggers:` block.
+Bundled files: `debugging-strategies` ships `references/tools-and-techniques.md`;
+`parallel-debugging` ships `references/hypothesis-testing.md`. The two skills
+live under different plugin roots upstream, so `scripts/upstreams.json` records
+them as two entries against the same repository and commit.
+
 ### Superpowers skills (imported)
 
 The remaining fourteen skills from
@@ -476,6 +499,7 @@ now matches the commit recorded above:
 | `obra/superpowers` | `522986dabe61efd8bee711a6ffe30df679cf6195` | 2026-12-31 |
 | `anthropics/skills` | `719bc4d770751e89b8937629f83a2f87bcdef070` | 2026-12-31 |
 | `mattpocock/skills` | `558baad362af1352fb24c7998d758ba15ed8d581` | 2027-01-01 |
+| `wshobson/agents` | `6bd882757248cbe78282d8625b61fec169bf3045` | 2027-01-01 |
 
 What that sync changed, for anyone reviewing it later:
 
@@ -540,6 +564,8 @@ The Android build and data skills are MIT licensed, Copyright (c) Ricardo
 Costeira ([source](https://github.com/rcosteira79/android-skills)).
 `diagnosing-bugs` is MIT licensed, Copyright (c) 2026 Matt Pocock
 ([source](https://github.com/mattpocock/skills)).
+The debugging reference skills are MIT licensed, Copyright (c) 2024 Seth Hobson
+([source](https://github.com/wshobson/agents)).
 The Android and VPN skills and the Android delivery skills were written for this
 repository and are MIT licensed, Copyright (c) 2026 rollinkxx.
 See [LICENSE](LICENSE). For the imported sets this repository copies skill bodies
