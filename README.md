@@ -8,7 +8,7 @@ here are loaded, so the catalog stays small.
 
 ## Contents
 
-39 curated, coding-focused skills taken from
+49 curated, coding-focused skills taken from
 [affaan-m/ECC](https://github.com/affaan-m/ECC) at commit
 `e6e43109fa6c1226ccdfa479bb968d3fa311b21e`.
 
@@ -69,9 +69,10 @@ at commit `558baad362af1352fb24c7998d758ba15ed8d581`, MIT licensed
 | --- | --- |
 | Android / Kotlin | kotlin-coroutines-flows, kotlin-ktor-patterns, kotlin-testing, android-clean-architecture, compose-multiplatform-patterns |
 | Android device & VPN | android-instrumentation-testing, android-vpn-compliance, wireguard-tunnel-forensics |
-| Python & frontend | python-testing, fastapi-patterns, react-patterns, react-native-patterns |
-| API / data / infra | api-design, postgres-patterns, redis-patterns, error-handling |
-| Quality & verification | coding-standards, tdd-workflow, e2e-testing, verification-loop, production-audit, codebase-onboarding, code-review-and-quality, performance-optimization |
+| Python & frontend | python-testing, fastapi-patterns, react-patterns, react-native-patterns, react-testing, vite-patterns, vue-patterns, nextjs-turbopack |
+| API / data / infra | api-design, postgres-patterns, redis-patterns, error-handling, kubernetes-patterns, terraform-patterns |
+| Java backend | springboot-patterns, springboot-tdd, springboot-verification |
+| Quality & verification | coding-standards, tdd-workflow, e2e-testing, verification-loop, production-audit, codebase-onboarding, code-review-and-quality, performance-optimization, rust-testing |
 | Architecture | hexagonal-architecture |
 | Security | security-review, agent-security-hardening |
 | Debugging | systematic-debugging, diagnosing-bugs, diagnosing-superpowers, debugging-and-error-recovery |
@@ -207,7 +208,10 @@ and `references/floor-guard.md`; `doubt-driven-development` ships
 ships `references/shared/observability-checklist.md`; `accessibility-engineering`
 ships `scripts/audit-a11y.sh` and `references/shared/accessibility-checklist.md`;
 `typescript-patterns` ships `references/type-design.md` and
-`references/type-level-testing.md`, which its SKILL.md links to.
+`references/type-level-testing.md`, which its SKILL.md links to;
+`kubernetes-patterns` ships six references (autoscaling,
+configmaps-and-secrets, deployment-template, kubectl-debugging, networking,
+rbac). The other ECC additions in this batch are single `SKILL.md` files.
 The other two are a single SKILL.md.
 
 Two of these skills ship scripts. `quality-gate.mjs` only parses a scanner report file
