@@ -29,8 +29,10 @@
         "kotlin-ktor-patterns",
         "kotlin-patterns",
         "kotlin-testing",
+        "kubernetes-patterns",
         "laravel-patterns",
         "mcp-server-patterns",
+        "nextjs-turbopack",
         "postgres-patterns",
         "production-audit",
         "python-patterns",
@@ -38,13 +40,21 @@
         "rails-patterns",
         "react-native-patterns",
         "react-patterns",
+        "react-testing",
         "redis-patterns",
         "rust-patterns",
+        "rust-testing",
         "security-review",
+        "springboot-patterns",
+        "springboot-tdd",
+        "springboot-verification",
         "swiftui-patterns",
         "tdd-workflow",
+        "terraform-patterns",
         "typescript-patterns",
-        "verification-loop"
+        "verification-loop",
+        "vite-patterns",
+        "vue-patterns"
       ]
     },
     {
