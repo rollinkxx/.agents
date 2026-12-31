@@ -17,7 +17,7 @@ here are loaded, so the catalog stays small.
 
 7 workflow skills taken from
 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) at commit
-`6d9652ef3c1d10676d2bd61284e66c86cd3c6b41` (see Workflow skills below).
+`abeb209c43eb9fff62ab078d48c16d8d11d6257c` (see Workflow skills below).
 
 3 Android and VPN skills written for this repository from the
 [rollinkxx/velum](https://github.com/rollinkxx/velum) stability audit on 2026-12-30
@@ -326,25 +326,32 @@ that run scripts or read secrets.
 ### Drift status
 
 Checked 2026-12-31 by comparing every local body against upstream at the recorded
-commit and at upstream `HEAD`.
+commit and at upstream `HEAD`, then synced. Every skill that came from an upstream
+now matches the commit recorded above:
 
-The ECC set was synced to `e6e43109` in this change. Five skills had newer
-upstream content and now match it: `security-review` (+112 lines, secret-rotation
-guidance and a verification-steps section), `verification-loop` (+133 lines,
-restructured into numbered phases with a "when to activate" gate, plus a shell
-secret-scan that prints `file:line` only), `e2e-testing` (+17 lines, "Verify the
-Test Target" and run-scoped artifact capture), `typescript-patterns` (-115 lines,
-because the type-design and type-level-testing material moved into the two
-`references/` files this repository now ships) and `tdd-workflow` (+1 line, a
-branch check before the first checkpoint commit).
-
-Still behind upstream, left for a separate reviewed change:
-
-| Skill | Upstream | Change since the recorded commit |
+| Set | Recorded commit | Synced on |
 | --- | --- | --- |
-| `spec-driven-development` | addyosmani | +2 lines: ASCII flow diagram reworked |
-| `constraint-driven-development` | addyosmani | wording: the `osv-scanner` gate now fails on any known vulnerability, not severity only |
-| `deprecation-and-migration` | addyosmani | wording: expand/contract step rewritten |
+| `affaan-m/ECC` | `e6e43109fa6c1226ccdfa479bb968d3fa311b21e` | 2026-12-31 |
+| `addyosmani/agent-skills` | `abeb209c43eb9fff62ab078d48c16d8d11d6257c` | 2026-12-31 |
+| `rcosteira79/android-skills` | `fa39ae26f224fac45b32280f66ac839ae57b4c64` | 2026-12-31 |
+
+What that sync changed, for anyone reviewing it later:
+
+- ECC: `security-review` (secret-rotation guidance, verification steps),
+  `verification-loop` (numbered phases, a "when to activate" gate and a
+  `file:line`-only secret scan), `e2e-testing` (test-target verification,
+  run-scoped artifacts), `typescript-patterns` (type-design and type-level-testing
+  material moved into two `references/` files this repository ships) and
+  `tdd-workflow` (a branch check before the first checkpoint commit).
+- addyosmani: `spec-driven-development` (flow diagram), `constraint-driven-development`
+  (the `osv-scanner` gate now fails on any known vulnerability, plus a new
+  "test got easier" signal) and `deprecation-and-migration` (expand/contract
+  clarification), with `references/floor-guard.md` following upstream.
+
+Re-run the comparison the same way before the next sync: resolve each skill to
+`skills/<name>/SKILL.md` at the recorded commit, strip frontmatter, and compare
+bodies. ECC keeps copies of the same skill under `.agents/`, `.kiro/`,
+`docs/<lang>/` and `pi/core/`, so a tree-wide name match is not enough.
 
 ## License
 
