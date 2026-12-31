@@ -1,0 +1,59 @@
+name: upstream-drift
+
+on:
+  schedule:
+    # Mondays 06:00 UTC
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: upstream-drift
+  cancel-in-progress: true
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compare with upstreams
+        # exit 2 means a setup or network problem; the JSON report is still written
+        run: python3 scripts/check_upstream_drift.py --json-out drift.json --markdown-out drift.md || true
+      - name: Write the job summary
+        run: cat drift.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open, update or close the drift issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          drift=$(python3 -c "import json; print(len(json.load(open('drift.json'))['drift']))")
+          errors=$(python3 -c "import json; print(len(json.load(open('drift.json'))['errors']))")
+          gh label create upstream-drift --color FBCA04 \
+            --description "Imported skills that are behind their upstream" --force >/dev/null
+          existing=$(gh issue list --label upstream-drift --state open --limit 1 \
+            --json number --jq '.[0].number // empty')
+          if [ "$drift" -gt 0 ] || [ "$errors" -gt 0 ]; then
+            if [ "$drift" -gt 0 ]; then
+            title="Upstream drift: ${drift} skill(s) behind"
+          else
+            title="Upstream drift check failed"
+          fi
+            if [ -n "$existing" ]; then
+              gh issue edit "$existing" --title "$title" --body-file drift.md
+              echo "updated issue #$existing"
+            else
+              gh issue create --title "$title" --label upstream-drift --body-file drift.md
+            fi
+          elif [ -n "$existing" ]; then
+            gh issue close "$existing" \
+              --comment "All upstreams are level with their recorded commits again."
+          else
+            echo "No drift and no errors; nothing to do."
+          fi

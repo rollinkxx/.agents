@@ -13,7 +13,8 @@ here are loaded, so the catalog stays small.
 `e6e43109fa6c1226ccdfa479bb968d3fa311b21e`.
 
 1 debugging skill adapted from [obra/superpowers](https://github.com/obra/superpowers)
-(`systematic-debugging`, one cross-reference line changed).
+at commit `522986dabe61efd8bee711a6ffe30df679cf6195` (`systematic-debugging`, one
+cross-reference line changed).
 
 7 workflow skills taken from
 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) at commit
@@ -271,7 +272,10 @@ It fails on any of:
 4. a trigger phrase declared by two skills;
 5. a trigger phrase that contains another skill's single-word trigger;
 6. a path glob declared by two skills;
-7. a skill that is not mentioned in this README.
+7. a skill that is not mentioned in this README;
+8. `scripts/upstreams.json` disagreeing with the tree: a skill listed twice, a
+   listed skill that does not exist, a skill listed nowhere, or a recorded
+   commit that this README does not quote.
 
 `quick_validate.py` from the public `skill-creator` skill rejects `triggers` as an
 unknown key, because it enforces the Anthropic AgentSkills allowlist
@@ -334,6 +338,7 @@ now matches the commit recorded above:
 | `affaan-m/ECC` | `e6e43109fa6c1226ccdfa479bb968d3fa311b21e` | 2026-12-31 |
 | `addyosmani/agent-skills` | `abeb209c43eb9fff62ab078d48c16d8d11d6257c` | 2026-12-31 |
 | `rcosteira79/android-skills` | `fa39ae26f224fac45b32280f66ac839ae57b4c64` | 2026-12-31 |
+| `obra/superpowers` | `522986dabe61efd8bee711a6ffe30df679cf6195` | 2026-12-31 |
 
 What that sync changed, for anyone reviewing it later:
 
@@ -352,6 +357,34 @@ Re-run the comparison the same way before the next sync: resolve each skill to
 `skills/<name>/SKILL.md` at the recorded commit, strip frontmatter, and compare
 bodies. ECC keeps copies of the same skill under `.agents/`, `.kiro/`,
 `docs/<lang>/` and `pi/core/`, so a tree-wide name match is not enough.
+
+### Automatic drift check
+
+The comparison above is automated. `scripts/upstreams.json` is the machine-readable
+record: for each upstream it holds the URL, the recorded commit, the path that
+contains its skills, the skills it owns, and the documented mechanical edits
+(`crossref_map` for the rcosteira79 set, `body_edits` for the one changed line in
+`systematic-debugging`). Every skill in this repository must appear exactly once,
+either under an upstream or in `written_here`; `validate_skills.py` enforces that.
+
+`scripts/check_upstream_drift.py` clones each upstream, then answers two questions
+per skill: does the local body still match the recorded commit, and has upstream
+`HEAD` moved past it?
+
+```bash
+python3 scripts/check_upstream_drift.py                      # summary, exit 0 even with drift
+python3 scripts/check_upstream_drift.py --fail-on-drift       # exit 1 when anything moved
+python3 scripts/check_upstream_drift.py --json-out drift.json --markdown-out drift.md
+```
+
+`.github/workflows/drift-check.yml` runs it every Monday at 06:00 UTC and on manual
+dispatch. When something moved it opens an issue labelled `upstream-drift`, or
+updates the one already open; when everything is level again it closes that issue.
+The job summary carries the same table.
+
+Adding a skill from a new upstream means adding an entry to `upstreams.json`,
+moving that skill out of `written_here`, and quoting the new commit in this README.
+The validator fails until all three are done.
 
 ## License
 

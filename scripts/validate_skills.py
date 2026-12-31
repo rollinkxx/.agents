@@ -9,6 +9,8 @@ Checks, in order:
   5. No trigger phrase contains another skill's single-word trigger.
   6. No path glob is declared by two skills.
   7. Every skill name appears in README.md.
+  8. scripts/upstreams.json lists every skill (owned by an upstream or
+     written here) and quotes each recorded commit in README.md.
 
 Exit code 0 when all checks pass, 1 otherwise. Run from anywhere:
 
@@ -19,6 +21,7 @@ Exit code 0 when all checks pass, 1 otherwise. Run from anywhere:
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from collections import defaultdict
@@ -104,6 +107,48 @@ def check_readme(root: Path, skills: dict[str, dict]) -> list[str]:
     return [f"{name}: not mentioned in README.md" for name in skills if name not in readme]
 
 
+def check_manifest(root: Path, skills: dict[str, dict]) -> list[str]:
+    path = root / "scripts" / "upstreams.json"
+    if not path.is_file():
+        return ["scripts/upstreams.json not found"]
+    try:
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return [f"scripts/upstreams.json does not parse: {exc}"]
+
+    errors: list[str] = []
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    claimed: dict[str, str] = {}
+    for upstream in manifest.get("upstreams", []):
+        name = upstream.get("name", "<unnamed>")
+        for key in ("name", "url", "recorded_commit", "skill_root", "skills"):
+            if key not in upstream:
+                errors.append(f"upstreams.json: {name} is missing '{key}'")
+        commit = upstream.get("recorded_commit", "")
+        if not re.fullmatch(r"[0-9a-f]{40}", commit):
+            errors.append(f"upstreams.json: {name} recorded_commit is not a full 40-char sha")
+        elif commit not in readme:
+            errors.append(f"upstreams.json: {name} commit {commit[:8]} is not mentioned in README.md")
+        for skill in upstream.get("skills", []):
+            if skill not in skills:
+                errors.append(f"upstreams.json: {name} lists '{skill}' which does not exist")
+            if skill in claimed:
+                errors.append(f"upstreams.json: '{skill}' is listed by both {claimed[skill]} and {name}")
+            claimed[skill] = name
+
+    for skill in manifest.get("written_here", []):
+        if skill not in skills:
+            errors.append(f"upstreams.json: written_here lists '{skill}' which does not exist")
+        if skill in claimed:
+            errors.append(f"upstreams.json: '{skill}' is both written_here and owned by {claimed[skill]}")
+        claimed[skill] = "written_here"
+
+    for skill in skills:
+        if skill not in claimed:
+            errors.append(f"upstreams.json: '{skill}' is not listed anywhere")
+    return errors
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", default=None, help="repository root (default: parent of scripts/)")
@@ -117,6 +162,7 @@ def main() -> int:
     errors += check_triggers(skills)
     errors += check_paths(skills)
     errors += check_readme(root, skills)
+    errors += check_manifest(root, skills)
 
     triggers = sum(len(m["triggers"]) for m in skills.values())
     path_rules = sum(len(m["paths"]) for m in skills.values())
