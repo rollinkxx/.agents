@@ -10,7 +10,7 @@ here are loaded, so the catalog stays small.
 
 39 curated, coding-focused skills taken from
 [affaan-m/ECC](https://github.com/affaan-m/ECC) at commit
-`4adeee6732a12d1540f49a4d50a38ce8c97f9a53`.
+`e6e43109fa6c1226ccdfa479bb968d3fa311b21e`.
 
 1 debugging skill adapted from [obra/superpowers](https://github.com/obra/superpowers)
 (`systematic-debugging`, one cross-reference line changed).
@@ -190,8 +190,10 @@ Bundled files: `constraint-driven-development` ships `scripts/quality-gate.mjs`
 and `references/floor-guard.md`; `doubt-driven-development` ships
 `references/shared/orchestration-patterns.md`; `observability-and-instrumentation`
 ships `references/shared/observability-checklist.md`; `accessibility-engineering`
-ships `scripts/audit-a11y.sh` and `references/shared/accessibility-checklist.md`.
-The other three are a single SKILL.md.
+ships `scripts/audit-a11y.sh` and `references/shared/accessibility-checklist.md`;
+`typescript-patterns` ships `references/type-design.md` and
+`references/type-level-testing.md`, which its SKILL.md links to.
+The other two are a single SKILL.md.
 
 Two of these skills ship scripts. `quality-gate.mjs` only parses a scanner report file
 passed as an argument. `audit-a11y.sh` downloads pinned npm packages at run time
@@ -323,23 +325,26 @@ that run scripts or read secrets.
 
 ### Drift status
 
-Last checked 2026-12-31, comparing each local body against upstream at the
-recorded commit and at upstream `HEAD`. Every local body matches its recorded
-commit, so the copies are faithful. Eight skills have newer upstream content:
+Checked 2026-12-31 by comparing every local body against upstream at the recorded
+commit and at upstream `HEAD`.
+
+The ECC set was synced to `e6e43109` in this change. Five skills had newer
+upstream content and now match it: `security-review` (+112 lines, secret-rotation
+guidance and a verification-steps section), `verification-loop` (+133 lines,
+restructured into numbered phases with a "when to activate" gate, plus a shell
+secret-scan that prints `file:line` only), `e2e-testing` (+17 lines, "Verify the
+Test Target" and run-scoped artifact capture), `typescript-patterns` (-115 lines,
+because the type-design and type-level-testing material moved into the two
+`references/` files this repository now ships) and `tdd-workflow` (+1 line, a
+branch check before the first checkpoint commit).
+
+Still behind upstream, left for a separate reviewed change:
 
 | Skill | Upstream | Change since the recorded commit |
 | --- | --- | --- |
-| `security-review` | ECC | +112 lines: secret-rotation guidance, a verification-steps section |
-| `verification-loop` | ECC | +133 lines: restructured into numbered phases with a "when to activate" gate |
-| `e2e-testing` | ECC | +17 lines: "Verify the Test Target" and run-scoped artifact capture |
-| `typescript-patterns` | ECC | -115 lines: upstream trimmed the file, including "Interfaces vs. Type Aliases" |
-| `tdd-workflow` | ECC | +1 line: check `git branch --show-current` before the first checkpoint commit |
 | `spec-driven-development` | addyosmani | +2 lines: ASCII flow diagram reworked |
 | `constraint-driven-development` | addyosmani | wording: the `osv-scanner` gate now fails on any known vulnerability, not severity only |
 | `deprecation-and-migration` | addyosmani | wording: expand/contract step rewritten |
-
-None of these are synced yet. Each one changes what the agent does, so sync them
-one PR per set with the diff reviewed, not as a bulk copy.
 
 ## License
 
