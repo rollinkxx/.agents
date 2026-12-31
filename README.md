@@ -39,9 +39,9 @@ cross-references were retargeted to skills that exist in this repository.
 `719bc4d770751e89b8937629f83a2f87bcdef070`, Apache 2.0 (see Document and MCP
 skills below).
 
-1 debugging skill taken from [mattpocock/skills](https://github.com/mattpocock/skills)
+4 skills taken from [mattpocock/skills](https://github.com/mattpocock/skills)
 at commit `558baad362af1352fb24c7998d758ba15ed8d581`, MIT licensed
-(`diagnosing-bugs`, see Debugging skill below).
+(see Debugging and domain-modeling skills below).
 
 ### Path-triggered (fire when a matching file is touched)
 
@@ -73,9 +73,10 @@ at commit `558baad362af1352fb24c7998d758ba15ed8d581`, MIT licensed
 | API / data / infra | api-design, postgres-patterns, redis-patterns, error-handling, kubernetes-patterns, terraform-patterns |
 | Java backend | springboot-patterns, springboot-tdd, springboot-verification |
 | Quality & verification | coding-standards, tdd-workflow, e2e-testing, verification-loop, production-audit, codebase-onboarding, code-review-and-quality, performance-optimization, rust-testing |
-| Architecture | hexagonal-architecture |
+| Architecture | hexagonal-architecture, improve-codebase-architecture, domain-modeling |
 | Security | security-review, agent-security-hardening |
 | Debugging | systematic-debugging, diagnosing-bugs, diagnosing-superpowers, debugging-and-error-recovery |
+| Research | research |
 | Agents / LLM | agent-architecture-audit, mcp-server-patterns |
 | Documents & office | docx, pdf, pptx, xlsx, mcp-builder |
 | Superpowers workflow | using-superpowers, brainstorming, writing-plans, executing-plans, subagent-driven-development, dispatching-parallel-agents, test-driven-development, verification-before-completion, finishing-a-development-branch, using-git-worktrees, requesting-code-review, receiving-code-review, writing-skills |
@@ -256,10 +257,11 @@ API directly, `academy-guide` recommends Claude Academy courses, and
 `verification-before-completion`. `doc-coauthoring` ships no `LICENSE.txt` and
 declares no licence, so it cannot be redistributed here.
 
-### Debugging skill (imported)
+### Debugging, domain-modeling, and research skills (imported)
 
 Taken from [mattpocock/skills](https://github.com/mattpocock/skills) at commit
-`558baad362af1352fb24c7998d758ba15ed8d581`, MIT licensed. It complements
+`558baad362af1352fb24c7998d758ba15ed8d581`, MIT licensed. `diagnosing-bugs`
+complements
 `systematic-debugging`: where that skill mandates a four-phase root-cause
 investigation, this one builds a tight pass/fail feedback loop first and
 refuses to hypothesise without one, then minimises, ranks 3–5 falsifiable
@@ -269,10 +271,19 @@ with a regression test.
 | Skill | Purpose | Triggers |
 | --- | --- | --- |
 | diagnosing-bugs | Feedback-loop-first diagnosis for hard bugs and performance regressions: build a red-capable loop, minimise, hypothesise, instrument, fix, clean up | `diagnose`, `diagnosing bugs`, `debug this`, `root cause`, `feedback loop` |
+| improve-codebase-architecture | Scan a codebase for deepening opportunities, present them as a visual HTML report, then work through the chosen one | `improve architecture`, `deepen codebase`, `architecture scan` |
+| domain-modeling | Build and sharpen the project's domain model: challenge terms, invent edge cases, keep GLOSSARY.md and ADRs current | `domain model`, `glossary terms`, `sharpen terminology`, `ubiquitous language` |
+| research | Investigate a question against high-trust primary sources and capture findings as a Markdown file in the repo | `research this`, `deep research`, `investigate question`, `primary sources` |
 
 Body copied byte-for-byte; the only edit is the added `triggers:` block.
-Bundled files: `scripts/hitl-loop.template.sh` (the human-in-the-loop
-reproduction template the body references) and `agents/openai.yaml`.
+Bundled files: `diagnosing-bugs` ships `scripts/hitl-loop.template.sh` (the
+human-in-the-loop reproduction template the body references) and
+`agents/openai.yaml`; `improve-codebase-architecture` ships `HTML-REPORT.md`
+and `agents/openai.yaml`; `domain-modeling` ships `ADR-FORMAT.md`,
+`GLOSSARY-FORMAT.md`, and `agents/openai.yaml`; `research` ships
+`agents/openai.yaml`. `improve-codebase-architecture` keeps its upstream
+`disable-model-invocation: true`, so it loads by trigger or by name, not by
+model discretion.
 Trigger words were checked against every other skill in this repository; none
 repeat a word already owned (`diagnose`, `bugs`, `debug`, `cause` and `loop`
 appear in no other skill's triggers), so a match injects only this skill.
