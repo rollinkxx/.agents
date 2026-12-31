@@ -36,7 +36,8 @@ jobs:
           drift=$(python3 -c "import json; print(len(json.load(open('drift.json'))['drift']))")
           errors=$(python3 -c "import json; print(len(json.load(open('drift.json'))['errors']))")
           gh label create upstream-drift --color FBCA04 \
-            --description "Imported skills that are behind their upstream" --force >/dev/null
+            --description "Imported skills that are behind their upstream" --force >/dev/null \
+            || echo "::warning::could not create the upstream-drift label"
           existing=$(gh issue list --label upstream-drift --state open --limit 1 \
             --json number --jq '.[0].number // empty')
           if [ "$drift" -gt 0 ] || [ "$errors" -gt 0 ]; then
@@ -46,10 +47,12 @@ jobs:
             title="Upstream drift check failed"
           fi
             if [ -n "$existing" ]; then
-              gh issue edit "$existing" --title "$title" --body-file drift.md
+              gh issue edit "$existing" --title "$title" --body-file drift.md \
+                || { echo "::error::could not update issue #$existing; the drift table is in the job summary"; exit 1; }
               echo "updated issue #$existing"
             else
-              gh issue create --title "$title" --label upstream-drift --body-file drift.md
+              gh issue create --title "$title" --label upstream-drift --body-file drift.md \
+                || { echo "::error::could not open an issue (are issues disabled?); the drift table is in the job summary"; exit 1; }
             fi
           elif [ -n "$existing" ]; then
             gh issue close "$existing" \

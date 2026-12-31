@@ -380,7 +380,9 @@ python3 scripts/check_upstream_drift.py --json-out drift.json --markdown-out dri
 `.github/workflows/drift-check.yml` runs it every Monday at 06:00 UTC and on manual
 dispatch. When something moved it opens an issue labelled `upstream-drift`, or
 updates the one already open; when everything is level again it closes that issue.
-The job summary carries the same table.
+The job summary carries the same table. The workflow needs Issues enabled on this
+repository; if an issue cannot be opened the run fails with an explicit message
+instead of passing silently, and the table stays in the summary.
 
 Adding a skill from a new upstream means adding an entry to `upstreams.json`,
 moving that skill out of `written_here`, and quoting the new commit in this README.
