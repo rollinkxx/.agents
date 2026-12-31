@@ -34,6 +34,11 @@ skills below). Skill bodies are copied unchanged apart from two mechanical edits
 a `triggers:` block was added to the frontmatter, and `android-skills:<name>`
 cross-references were retargeted to skills that exist in this repository.
 
+5 document and MCP skills taken from
+[anthropics/skills](https://github.com/anthropics/skills) at commit
+`719bc4d770751e89b8937629f83a2f87bcdef070`, Apache 2.0 (see Document and MCP
+skills below).
+
 ### Path-triggered (fire when a matching file is touched)
 
 | Skill | Globs |
@@ -67,6 +72,7 @@ cross-references were retargeted to skills that exist in this repository.
 | Security | security-review, agent-security-hardening |
 | Debugging | systematic-debugging |
 | Agents / LLM | agent-architecture-audit, mcp-server-patterns |
+| Documents & office | docx, pdf, pptx, xlsx, mcp-builder |
 
 ### Workflow skills
 
@@ -200,6 +206,43 @@ Two of these skills ship scripts. `quality-gate.mjs` only parses a scanner repor
 passed as an argument. `audit-a11y.sh` downloads pinned npm packages at run time
 (`@axe-core/cli@4.13.0`, `pa11y@9.1.1`) via `npx --yes`, so it needs network
 access and Node in the sandbox.
+
+### Document and MCP skills (imported)
+
+Taken from [anthropics/skills](https://github.com/anthropics/skills) at commit
+`719bc4d770751e89b8937629f83a2f87bcdef070`, Apache 2.0; each skill keeps its
+upstream `LICENSE.txt`. These four document skills are the ones Anthropic runs in
+production for Claude's file handling, and nothing in the catalog covered Office
+files or PDF manipulation. `mcp-builder` complements `mcp-server-patterns`: the
+local skill carries the server design rules, this one carries the build and
+evaluation workflow.
+
+| Skill | Purpose | Triggers |
+| --- | --- | --- |
+| docx | Create, read, edit and diff Word documents and templates, including tracked changes and comments | `word document`, `create a docx`, `word template` |
+| pdf | Read, extract, split, merge, watermark, fill forms, encrypt and OCR PDFs | `pdf file`, `merge pdf`, `extract pdf text` |
+| pptx | Create and edit slide decks and templates, read or extract text from them | `slide deck`, `powerpoint deck`, `create slides` |
+| xlsx | Open, fix, restructure and create spreadsheets, compute formulas, convert tabular formats | `spreadsheet`, `excel file`, `xlsx file` |
+| mcp-builder | Build MCP servers with FastMCP or the TypeScript SDK, design tools, run the included evaluator | `build an mcp server`, `mcp server generator`, `mcp tool design` |
+
+Bodies are copied byte-for-byte; the only edit is the added `triggers:` block.
+`docx`, `pptx` and `xlsx` each ship the same 39 ISO/IEC 29500 `.xsd` schemas plus
+OOXML helper scripts, about 1.1 MB each. That duplication is upstream's, and it is
+kept so the next sync stays a plain copy. The scripts expect the usual Python
+packages at run time (`python-docx`, `openpyxl`, `python-pptx`, `pypdf`, `pdfplumber`),
+which each SKILL.md tells the agent to install when needed.
+
+Sixteen other skills in that repository were deliberately left out. Three are
+already built into this account (`frontend-design`, `skill-creator`,
+`theme-factory`). Five are creative or brand work with no use here
+(`canvas-design` at 5.4 MB of poster art, `algorithmic-art`, `brand-guidelines`,
+`internal-comms`, `slack-gif-creator`). `web-artifacts-builder` overlaps the
+built-in `canvas-extension-api`, `webapp-testing` overlaps `e2e-testing`,
+`claude-api` is a 3 MB reference that only pays off when working with the Anthropic
+API directly, `academy-guide` recommends Claude Academy courses, and
+`discernment-nudge` restates the verification habits already in
+`verification-before-completion`. `doc-coauthoring` ships no `LICENSE.txt` and
+declares no licence, so it cannot be redistributed here.
 
 ## Trigger policy
 
@@ -339,6 +382,7 @@ now matches the commit recorded above:
 | `addyosmani/agent-skills` | `abeb209c43eb9fff62ab078d48c16d8d11d6257c` | 2026-12-31 |
 | `rcosteira79/android-skills` | `fa39ae26f224fac45b32280f66ac839ae57b4c64` | 2026-12-31 |
 | `obra/superpowers` | `522986dabe61efd8bee711a6ffe30df679cf6195` | 2026-12-31 |
+| `anthropics/skills` | `719bc4d770751e89b8937629f83a2f87bcdef070` | 2026-12-31 |
 
 What that sync changed, for anyone reviewing it later:
 
@@ -395,6 +439,10 @@ The workflow skills are MIT licensed, Copyright (c) 2025 Addy Osmani
 ([source](https://github.com/addyosmani/agent-skills)).
 `systematic-debugging` is MIT licensed, Copyright (c) 2025 Jesse Vincent
 ([source](https://github.com/obra/superpowers)).
+The document and MCP skills are Apache 2.0, Copyright Anthropic
+([source](https://github.com/anthropics/skills)); each keeps its upstream
+`LICENSE.txt`, and bundled third-party components are listed in that repository's
+[THIRD_PARTY_NOTICES.md](https://github.com/anthropics/skills/blob/main/THIRD_PARTY_NOTICES.md).
 The Android build and data skills are MIT licensed, Copyright (c) Ricardo
 Costeira ([source](https://github.com/rcosteira79/android-skills)).
 The Android and VPN skills and the Android delivery skills were written for this
